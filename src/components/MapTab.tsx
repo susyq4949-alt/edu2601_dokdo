@@ -2,14 +2,6 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { MapPin, Compass, Droplet, Sun, Zap, Anchor, Sparkles, Search, X } from "lucide-react";
 import { MapFeature } from "../types";
-import { APIProvider, Map, AdvancedMarker, Pin } from "@vis.gl/react-google-maps";
-
-const API_KEY =
-  process.env.GOOGLE_MAPS_PLATFORM_KEY ||
-  (import.meta as any).env?.VITE_GOOGLE_MAPS_PLATFORM_KEY ||
-  (globalThis as any).GOOGLE_MAPS_PLATFORM_KEY ||
-  "";
-const hasValidKey = Boolean(API_KEY) && API_KEY !== "YOUR_API_KEY" && API_KEY.trim() !== "";
 
 interface Landmark {
   name: string;
@@ -45,8 +37,8 @@ export default function MapTab() {
   const [collectedHy, setCollectedHy] = useState(0);
   const [floatingClick, setFloatingClick] = useState<{ x: number; y: number; text: string } | null>(null);
 
-  // 브이월드 및 구글 지도 실시간 지도 모드 상태 관찰
-  const [mapMode, setMapMode] = useState<"art" | "google" | "vworld">("art");
+  // 브이월드 실시간 지도 모드 상태 관찰
+  const [mapMode, setMapMode] = useState<"art" | "vworld">("art");
   const [vWorldCoordinates, setVWorldCoordinates] = useState({
     lon: 131.8688,
     lat: 37.2429,
@@ -195,16 +187,6 @@ export default function MapTab() {
               }`}
             >
               🎨 아기자기 보물지도
-            </button>
-            <button
-              onClick={() => setMapMode("google")}
-              className={`px-3 py-1.5 rounded-xl font-jua text-xs transition-transform active:scale-95 cursor-pointer ${
-                mapMode === "google"
-                  ? "bg-blue-600 text-white border border-slate-950 shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]"
-                  : "text-slate-700 hover:bg-slate-100"
-              }`}
-            >
-              🗺️ 구글 실물지도
             </button>
             <button
               onClick={() => setMapMode("vworld")}
@@ -372,51 +354,6 @@ export default function MapTab() {
                 </motion.button>
               ))}
             </div>
-          ) : mapMode === "google" ? (
-            <div className="w-full h-full relative flex flex-col p-1">
-              <div className="absolute top-2 left-2 right-2 bg-blue-950/85 backdrop-blur text-[11px] md:text-xs font-bold text-blue-100 px-3 py-1.5 rounded-xl border border-blue-700 z-10 flex justify-between items-center shadow-md">
-                <span>🗺️ 실제 구글 지도 API 연동: 위성 및 레이블 하이브리드 탐험</span>
-                <span className="bg-blue-600 text-white px-1.5 py-0.5 rounded-md font-black text-[9px] animate-pulse">GOOGLE MAPS</span>
-              </div>
-              
-              {hasValidKey ? (
-                <div className="w-full h-full rounded-2xl border-2 border-slate-900 overflow-hidden bg-slate-100" style={{ height: "calc(100% - 10px)" }}>
-                  <APIProvider apiKey={API_KEY} version="weekly">
-                    <Map
-                      defaultCenter={{ lat: 37.2429, lng: 131.8688 }}
-                      defaultZoom={15}
-                      mapId="DEMO_MAP_ID"
-                      mapTypeId="hybrid"
-                      gestureHandling="cooperative"
-                      internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
-                      style={{ width: '100%', height: '100%' }}
-                    >
-                      <AdvancedMarker position={{ lat: 37.2435, lng: 131.8668 }} title="서도 (독도안용복길 ⛰️)" onClick={() => setSelectedFeature(features[0])}>
-                        <Pin background="#10b981" glyphColor="#fff" borderColor="#047857" />
-                      </AdvancedMarker>
-                      <AdvancedMarker position={{ lat: 37.2423, lng: 131.8698 }} title="동도 (독도이사부길 🚨)" onClick={() => setSelectedFeature(features[1])}>
-                        <Pin background="#3b82f6" glyphColor="#fff" borderColor="#1d4ed8" />
-                      </AdvancedMarker>
-                    </Map>
-                  </APIProvider>
-                </div>
-              ) : (
-                <div className="w-full h-full rounded-2xl border-2 border-slate-900 bg-slate-900 flex flex-col items-center justify-center p-4 text-center text-white" style={{ height: "calc(100% - 10px)" }}>
-                  <Compass className="w-10 h-10 text-sky-400 mb-2 animate-spin-slow" />
-                  <h3 className="text-sm font-jua text-sky-300 mb-1">구글 지도 API 키가 등록되지 않았습니다</h3>
-                  <p className="text-[10px] text-slate-300 max-w-sm mb-3 leading-relaxed font-sans">
-                    어선과 함선들이 동해의 실시간 독도를 보기 위해 필요한 구글 맵 API 키를 추가해주세요!
-                  </p>
-                  <div className="text-left bg-slate-950/80 p-3 rounded-xl text-[10px] space-y-1 font-bold border border-slate-800 text-slate-300 max-w-xs">
-                    <div><strong>1단계:</strong> <a href="https://console.cloud.google.com/google/maps-apis/start?utm_campaign=gmp-code-assist-ais" target="_blank" rel="noopener noreferrer" className="text-sky-400 underline hover:text-sky-300">구글 클라우드 콘솔</a>에서 지도 API 키 발급</div>
-                    <div><strong>2단계:</strong> 이 화면 우측 상단 <strong>설정(⚙️)</strong> 아이콘 클릭</div>
-                    <div><strong>3단계:</strong> <strong>Secrets</strong>에서 새 비밀키 추가</div>
-                    <div>• 키 이름: <code className="bg-slate-800 px-1 py-0.5 rounded text-sky-300 font-mono">GOOGLE_MAPS_PLATFORM_KEY</code></div>
-                    <div>• 값: 구글 지도 API 키 값 입력</div>
-                  </div>
-                </div>
-              )}
-            </div>
           ) : (
             <div className="w-full h-full relative flex flex-col p-1 gap-1.5">
               {/* V-WORLD Header */}
@@ -528,10 +465,6 @@ export default function MapTab() {
             <span>
               💡 <strong className="text-emerald-800">맵에 있는 반짝이는 핀(🔴)을 톡! 터치</strong>하면 신기한 독도 백과사전이 열립니다! 
               아래쪽 <strong className="text-emerald-800">빛나는 심해 메탄가스 존을 터치</strong>하면 에너지를 수집할 수 있어요!
-            </span>
-          ) : mapMode === "google" ? (
-            <span>
-              🇺🇳 실제 <strong className="text-blue-800">구글 실물지도</strong>로 독도의 위성 지형을 글로벌 스탠다드로 누빌 수 있어요! 서도와 동도를 구글 지도로 탐험해 보라꾸! API 키가 있다면 아주 고화질로 확대해 기암괴석을 들여다볼 수 있어요!
             </span>
           ) : (
             <span>
