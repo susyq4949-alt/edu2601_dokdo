@@ -1,13 +1,1606 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Google AI Studio App</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>독도랑 나랑! 신나는 탐험대 🚀</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts Jua & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .font-jua {
+      font-family: 'Jua', sans-serif;
+    }
+    .card-shadow {
+      box-shadow: 4px 4px 0px 0px rgba(15, 23, 42, 1);
+    }
+    .card-shadow-sm {
+      box-shadow: 2px 2px 0px 0px rgba(15, 23, 42, 1);
+    }
+    .geometric-accent {
+      position: absolute;
+      filter: blur(40px);
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .animate-spin-slow {
+      animation: spin 15s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+  </style>
+</head>
+<body id="app-body" class="bg-[#F0F9FF] text-slate-900 min-h-screen pb-16 relative overflow-x-hidden transition-colors duration-500">
+  
+  <!-- Geometric Accents -->
+  <div id="accent-1" class="geometric-accent w-64 h-64 bg-yellow-200 rounded-full -top-20 -left-20"></div>
+  <div id="accent-2" class="geometric-accent w-96 h-96 bg-blue-100 rounded-[60px] rotate-12 -bottom-20 -right-20"></div>
+  
+  <!-- 1. Header Navigation -->
+  <header class="py-6 md:py-8 px-4 bg-white/80 border-b-4 border-blue-100 backdrop-blur-md sticky top-0 z-50 transition-colors duration-500" id="app-header">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 bg-blue-500 rounded-2xl text-white card-shadow flex items-center justify-center border-2 border-slate-900 transition-transform hover:rotate-[360deg] duration-500">
+          <i data-lucide="compass" class="w-8 h-8 text-white animate-spin-slow"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-2xl md:text-3xl font-jua text-blue-900 leading-none">독도랑 나랑! 신나는 탐험대 🚀</h1>
+          </div>
+          <span class="text-xs md:text-sm font-bold text-blue-600/80">초등학생을 위한 아주 쉬운 우리 영토 과학·역사 어드벤처 스쿨 🏝️</span>
+        </div>
+      </div>
 
+      <div class="flex items-center gap-3">
+        <!-- Night Mode Toggle -->
+        <button id="nightmode-btn" onclick="toggleNightMode()" class="py-3 px-5 rounded-full text-xs font-black flex items-center gap-2 bg-white border-2 border-blue-500 text-blue-900 card-shadow hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer">
+          <i id="night-icon" data-lucide="sun" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+          <span id="nightmode-text">독도의 맑은 청명 낮 ☀️</span>
+        </button>
+        <div class="hidden sm:flex items-center gap-1.5 bg-rose-500 text-white py-3 px-5 rounded-full text-sm font-jua card-shadow border border-slate-900">
+          <i data-lucide="heart" class="w-4 h-4 fill-white animate-pulse"></i>
+          <span>대한민국 꼬마 수호단 🇰🇷</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Main Dashboard -->
+  <main class="max-w-7xl mx-auto px-4 mt-6 md:mt-8 flex flex-col gap-6 md:gap-8 relative z-10">
+    
+    <!-- Hero Banner -->
+    <section id="hero-banner" class="bg-white border-blue-100 rounded-[40px] p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6 transition-all duration-500 border-4 relative overflow-hidden card-shadow">
+      <div class="absolute top-0 right-0 p-4 md:p-6">
+        <span class="bg-yellow-400 text-yellow-950 px-4 py-1.5 rounded-full text-xs md:text-sm font-black card-shadow border border-slate-900">오늘의 탐험 소식 📢</span>
+      </div>
+      <div class="flex flex-col gap-3.5 max-w-2xl">
+        <span id="hero-sub" class="text-[11px] md:text-xs font-black uppercase bg-blue-50 text-blue-700 px-4 py-1.5 rounded-full w-fit">📖 2026 초등학생 맞춤 종합 역사·과학 탐구</span>
+        <h2 id="hero-title" class="text-2xl md:text-4xl font-jua text-blue-900 leading-tight">독도는 어떻게 씩씩하게<br>대한민국 보물섬이 되었을까요?</h2>
+        <p id="hero-desc" class="text-sm md:text-base leading-relaxed font-bold text-blue-950/80">
+          안녕, 미래의 대한민국 수호 어린이 대원들! 우리 영토 <strong class="text-blue-600">‘독도’</strong>는 울릉도 동쪽의 아주 아름다운 두 형제 섬(동도, 서도)과 귀여운 해저 동물들의 유토피아 바다예요. 아래에서 보물 지형을 탐색하고, 역사 퀴즈를 풀며 독도 지식을 씩씩하게 마스터해 보라꾸! 🏝️
+        </p>
+      </div>
+      <div class="hidden md:flex shrink-0">
+        <div class="w-40 h-40 rounded-[32px] bg-sky-50 border-4 border-blue-400 flex flex-col items-center justify-center cursor-pointer card-shadow hover:-translate-y-1 transition-transform" onclick="switchTab('chat')">
+          <div class="text-5xl mb-1 animate-bounce">🐣</div>
+          <span class="text-[10px] font-jua text-blue-900 bg-white px-3.5 py-1 rounded-full border border-blue-300">독도리랑 대화하기! 👉</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab Buttons Menu -->
+    <nav class="bg-white/75 p-2 rounded-[32px] border-4 border-blue-50 card-shadow backdrop-blur-lg">
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+        <button onclick="switchTab('map')" id="btn-map" class="tab-btn py-3 px-2 rounded-2xl flex flex-col sm:flex-row items-center justify-center gap-2 text-xs md:text-sm font-jua border-2 bg-blue-500 text-white border-blue-600 scale-[1.02] cursor-pointer">
+          <i data-lucide="compass" class="w-4.5 h-4.5 shrink-0"></i>
+          <span>🗺️ 독도 보물 지도</span>
+        </button>
+        <button onclick="switchTab('history')" id="btn-history" class="tab-btn py-3 px-2 rounded-2xl flex flex-col sm:flex-row items-center justify-center gap-2 text-xs md:text-sm font-jua border-2 bg-white text-blue-900 border-slate-100 hover:bg-slate-50 cursor-pointer">
+          <i data-lucide="book-open" class="w-4.5 h-4.5 shrink-0"></i>
+          <span>🧐 역사 돋보기</span>
+        </button>
+        <button onclick="switchTab('quiz')" id="btn-quiz" class="tab-btn py-3 px-2 rounded-2xl flex flex-col sm:flex-row items-center justify-center gap-2 text-xs md:text-sm font-jua border-2 bg-white text-blue-900 border-slate-100 hover:bg-slate-50 cursor-pointer">
+          <i data-lucide="trophy" class="w-4.5 h-4.5 shrink-0"></i>
+          <span>🏅 골든벨 퀴즈</span>
+        </button>
+        <button onclick="switchTab('chat')" id="btn-chat" class="tab-btn py-3 px-2 rounded-2xl flex flex-col sm:flex-row items-center justify-center gap-2 text-xs md:text-sm font-jua border-2 bg-white text-blue-900 border-slate-100 hover:bg-slate-50 cursor-pointer">
+          <i data-lucide="message-square" class="w-4.5 h-4.5 shrink-0"></i>
+          <span>🐣 마스코트 챗</span>
+        </button>
+        <button onclick="switchTab('peace')" id="btn-peace" class="tab-btn py-3 px-2 rounded-2xl flex flex-col sm:flex-row items-center justify-center gap-2 text-xs md:text-sm font-jua border-2 bg-white text-blue-900 border-slate-100 hover:bg-slate-50 cursor-pointer">
+          <i data-lucide="mail" class="w-4.5 h-4.5 shrink-0"></i>
+          <span>📮 평화 우체통</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Tab Contents Container -->
+    <section class="min-h-[500px]">
+      
+      <!-- [TAP 1] MAP TAB -->
+      <div id="tab-map" class="tab-content active">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          
+          <!-- Geography dictionary panel -->
+          <div class="lg:col-span-4 flex flex-col gap-6 justify-between">
+            <div class="bg-white rounded-[32px] p-5 border-4 border-blue-100 card-shadow flex flex-col gap-4">
+              <div class="flex justify-between items-center bg-blue-50 p-2 rounded-xl text-[10px] text-blue-900 font-extrabold border border-blue-200">
+                <span>📍 독도의 주요 기암괴석과 바다 </span>
+                <span class="bg-blue-600 text-white px-1.5 py-0.5 rounded font-black">독도 수호 대장 백과</span>
+              </div>
+              
+              <!-- Info cards -->
+              <div class="flex flex-col gap-3">
+                <div class="p-3 bg-[#EFF6FF] border-2 border-blue-300 rounded-2xl hover:scale-[1.01] transition-transform">
+                  <h4 class="font-jua text-sm text-blue-950 flex items-center gap-1">⛰️ 서도 (West Island)</h4>
+                  <p class="text-xs text-slate-700 font-bold mt-1 leading-relaxed">독도의 쌍둥이 형제 중 가장 높고 험준한 바위산이에요! 주민 숙소와 안전하게 퐁퐁 맛있는 생수가 솟아나는 기적의 동굴인 '물골'이 여기에 있답니다!</p>
+                </div>
+                <div class="p-3 bg-[#F0FDF4] border-2 border-emerald-300 rounded-2xl hover:scale-[1.01] transition-transform">
+                  <h4 class="font-jua text-sm text-emerald-950 flex items-center gap-1">🚨 동도 (East Island)</h4>
+                  <p class="text-xs text-slate-700 font-bold mt-1 leading-relaxed">망망대해 오징어배들에게 길을 열어주는 반짝이는 '독도 등대'와 든든히 지키는 '독도 경비대 본부', 그리고 여객선들이 내릴 수 있는 안락한 선착장이 있답니다!</p>
+                </div>
+                <div class="p-3 bg-[#FFFDF0] border-2 border-yellow-300 rounded-2xl hover:scale-[1.01] transition-transform">
+                  <h4 class="font-jua text-sm text-yellow-950 flex items-center gap-1">💎 조경수역 & 가스 하이드레이트</h4>
+                  <p class="text-xs text-slate-700 font-bold mt-1 leading-relaxed">따뜻한 바닷물과 영양가 가득 찬 차가운 한류가 만나 물고기 대잔치 파티가 열리는 황금어장! 깊고 깊은 바닥 아래에는 청정 에너지인 '불타는 얼음'이 가득 매장되어 있어요!</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Clickable mini game to harvest science energy -->
+            <div class="bg-emerald-50 rounded-[32px] p-5 border-4 border-emerald-100 card-shadow">
+              <h4 class="font-jua text-slate-900 text-sm mb-1.5 flex items-center gap-1">⚡ 독도 해저 심해 에너지 집결존 (에코미션)</h4>
+              <p class="text-xs text-emerald-950 font-bold leading-normal mb-3">심해 속 보물 에너지 메탄 수화물 수집 영역을 터치해서 독도 에너지를 축적해 주세요!</p>
+              <div class="flex gap-2 items-center mb-3">
+                <button onclick="harvestEnergy()" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-jua text-xs rounded-xl border border-slate-950 card-shadow-sm active:translate-y-0.5 transition-transform cursor-pointer">
+                  💎 불타는 얼음 채굴! (터치)
+                </button>
+                <div class="bg-white border-2 border-slate-950 p-2 rounded-xl text-center flex-1 font-jua text-xs">
+                  수집 에너지 : <span id="energy-counter" class="text-rose-500 font-black">0</span> HY
+                </div>
+              </div>
+              <span class="text-[9px] text-emerald-800 font-black">🚨 메탄가스가 수화된 가스 수집 점수로 명예 임명장에 소중한 경력 가산이 증강됩니다!</span>
+            </div>
+          </div>
+
+          <!-- Dynamic GIS map view frame -->
+          <div class="lg:col-span-8 flex flex-col bg-white rounded-[32px] p-4.5 border-4 border-slate-950 card-shadow">
+            <div class="w-full h-full flex flex-col p-1 gap-1.5">
+              <div class="bg-purple-950/85 backdrop-blur text-[11px] md:text-xs font-bold text-purple-100 px-3 py-1.5 rounded-xl border border-purple-700 flex justify-between items-center shadow shrink-0">
+                <span>🏔️ 국토교통부 브이월드 API: 독도 3차원(3D) 국토 입체지형 분석기</span>
+                <span class="bg-purple-500 text-white px-1.5 py-0.5 rounded-md font-black text-[9px] animate-pulse">V-WORLD 3D</span>
+              </div>
+
+              <!-- Custom search navigation controllers -->
+              <div class="bg-purple-900/10 backdrop-blur-md p-2.5 px-3 rounded-xl border-2 border-purple-900/20 flex flex-col gap-1.5 shrink-0">
+                <div class="flex items-center justify-between text-xs font-black text-purple-950 font-jua">
+                  <span>🛸 3D 지도 가상 초고속 비행기 컨트롤러</span>
+                </div>
+                <div class="flex gap-1.5 flex-col sm:flex-row">
+                  <input type="text" id="map-search-input" placeholder="명소를 입력하고 엔터! (독도, 울릉도, 서울, 한라산, 백두산)..." class="flex-1 px-3 py-1.5 text-xs font-bold rounded-xl border-2 border-slate-900 bg-white text-slate-800 focus:outline-none focus:border-purple-600">
+                  <button onclick="searchLandmark()" class="p-1.5 px-3 bg-purple-600 text-white font-jua text-xs border-2 border-slate-900 rounded-xl hover:bg-purple-700 transition cursor-pointer">비행하기 🛫</button>
+                </div>
+                <div id="vworld-message" class="text-[10px] text-purple-950 font-bold bg-purple-50 px-2 py-1.5 rounded-lg border border-purple-100">
+                  🚀 3D 전용 주소창에 명소를 입력하거나 검색어를 입력하고 [비행하기]를 누르시면 3D 입체 지형이 즉시 비행하여 펼쳐집니다! ✨
+                </div>
+                <!-- Mini shortcuts -->
+                <div class="flex flex-wrap gap-1 items-center">
+                  <span class="text-[9px] font-bold text-slate-500 mr-1 font-jua">신속비행 지휘지점:</span>
+                  <button onclick="flyTo(131.8698, 37.2423, 15, '독도 동도 등대 상공')" class="px-1.5 py-0.5 bg-purple-100 hover:bg-purple-200 text-purple-950 text-[9px] font-black rounded border border-purple-300 cursor-pointer">📍 동도</button>
+                  <button onclick="flyTo(131.8668, 37.2435, 15, '독도 서도 바위산 물골 상공')" class="px-1.5 py-0.5 bg-purple-100 hover:bg-purple-200 text-purple-950 text-[9px] font-black rounded border border-purple-300 cursor-pointer">📍 서도</button>
+                  <button onclick="flyTo(131.8696, 37.2415, 16, '동도 아래 선착장 부근 상공')" class="px-1.5 py-0.5 bg-purple-100 hover:bg-purple-200 text-purple-950 text-[9px] font-black rounded border border-purple-300 cursor-pointer">📍 선착장</button>
+                  <button onclick="flyTo(130.8634, 37.4981, 12, '울릉도 주봉 성인봉 입체 지형')" class="px-1.5 py-0.5 bg-purple-100 hover:bg-purple-200 text-purple-950 text-[9px] font-black rounded border border-purple-300 cursor-pointer">🏔️ 울릉도</button>
+                  <button onclick="flyTo(126.5292, 33.3617, 11, '제주 한라산 백록담 칼데라')" class="px-1.5 py-0.5 bg-purple-100 hover:bg-purple-200 text-purple-950 text-[9px] font-black rounded border border-purple-300 cursor-pointer">🌋 한라산</button>
+                  <button onclick="flyTo(128.0581, 42.0022, 11, '백두산 정상 천지 장엄한 지형')" class="px-1.5 py-0.5 bg-purple-100 hover:bg-purple-200 text-purple-950 text-[9px] font-black rounded border border-purple-300 cursor-pointer">❄️ 백두산</button>
+                </div>
+              </div>
+
+              <!-- Map iframe wrap -->
+              <div class="relative min-h-[300px] h-[350px] rounded-2xl border-2 border-slate-900 overflow-hidden bg-white">
+                <iframe id="vworld-iframe" src="https://map.vworld.kr/map/maps.do?mapMode=3d&center=14679577,4472659&zoom=15" class="w-full h-full" title="브이월드 3D 한국 영토 입체망"></iframe>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- [TAP 2] HISTORY TAB -->
+      <div id="tab-history" class="tab-content">
+        <div class="flex flex-col gap-6 items-center">
+          
+          <!-- History switch panel -->
+          <div class="w-full max-w-3xl bg-white rounded-[32px] p-5 flex justify-between items-center gap-2 border-4 border-blue-100 card-shadow">
+            <button onclick="prevHistory()" class="p-2 h-11 w-11 flex items-center justify-center bg-white rounded-full card-shadow hover:bg-slate-100 border-2 border-slate-900 text-slate-800 active:scale-90 transition cursor-pointer">
+              <i data-lucide="chevron-left" class="w-6 h-6"></i>
+            </button>
+            
+            <div class="flex grow items-center justify-around px-2 relative">
+              <div class="absolute h-1 bg-blue-100 w-full left-0 right-0 top-1/2 -translate-y-1/2 z-0"></div>
+              <button id="hist-dot-0" onclick="selectHistory(0)" class="z-10 px-3.5 py-1.5 rounded-xl text-xs font-jua transition border-2 bg-blue-500 text-white border-blue-600 scale-[1.02] cursor-pointer">512년</button>
+              <button id="hist-dot-1" onclick="selectHistory(1)" class="z-10 px-3.5 py-1.5 rounded-xl text-xs font-jua transition border-2 bg-white text-slate-500 border-slate-200 hover:border-slate-900 cursor-pointer">1454년</button>
+              <button id="hist-dot-2" onclick="selectHistory(2)" class="z-10 px-3.5 py-1.5 rounded-xl text-xs font-jua transition border-2 bg-white text-slate-500 border-slate-200 hover:border-slate-900 cursor-pointer">1696년</button>
+            </div>
+
+            <button onclick="nextHistory()" class="p-2 h-11 w-11 flex items-center justify-center bg-white rounded-full card-shadow hover:bg-slate-100 border-2 border-slate-900 text-slate-800 active:scale-90 transition cursor-pointer">
+              <i data-lucide="chevron-right" class="w-6 h-6"></i>
+            </button>
+          </div>
+
+          <!-- Chronology display card -->
+          <div id="history-box" class="w-full max-w-3xl rounded-[36px] border-4 border-slate-900 p-6 md:p-8 card-shadow flex flex-col gap-6 relative overflow-hidden bg-[#FFFDE6] border-yellow-300 text-yellow-950 transition-colors duration-300">
+            <div class="absolute -bottom-10 -right-10 text-9xl font-black text-slate-900/5 select-none font-jua" id="hist-giant-year">512</div>
+            
+            <div class="flex justify-between items-center gap-3">
+              <div class="flex items-center gap-2 text-sky-900 bg-white px-3.5 py-1.5 rounded-full text-xs font-black card-shadow border-2 border-slate-900">
+                <i data-lucide="calendar" class="w-4 h-4 text-sky-600"></i>
+                <span id="hist-date">서기 512년 (삼국시대)</span>
+              </div>
+              <div class="text-xs font-bold text-slate-800 text-right">
+                <span>역사 인물: <strong id="hist-hero" class="font-extrabold">지혜로운 신라 이사부 장군</strong></span>
+              </div>
+            </div>
+
+            <h3 id="hist-title" class="text-xl md:text-2xl font-jua text-slate-950 leading-snug">이사부 장군의 '나무 사자 대작전'! 🦁</h3>
+
+            <!-- Character dialog bubble -->
+            <div class="flex gap-4 items-start bg-white rounded-2xl p-4 card-shadow border-2 border-slate-900 relative">
+              <div id="hist-avatar" class="w-12 h-12 rounded-full overflow-hidden bg-sky-100 border-2 border-slate-900 shrink-0 flex items-center justify-center text-3xl">🐣</div>
+              <div class="flex flex-col gap-1">
+                <span id="hist-mascot-title" class="text-[10px] text-sky-700 font-extrabold font-jua">아기 갈매기 독도리가 들려주는 꿀잼 이야기</span>
+                <p id="hist-chat" class="text-xs md:text-sm text-sky-950 font-black leading-relaxed italic">"어흥~! 항복하지 않으면 무서운 사자 인형을 바다에 풀겠다꾸! 이 지혜로운 작전 덕분에 울릉도와 독도가 신라 땅의 역사가 되기 시작했어!"</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-4">
+              <p id="hist-desc" class="text-slate-800 text-xs md:text-sm font-bold leading-relaxed">
+                독도는 삼국시대부터 한반도의 영토가 되었어요! 신라 지증왕 시절, 지혜로운 이사부 장군님은 거칠고 용감한 우산국(울릉도와 독도) 사람들을 평화롭게 보듬기 위해 아주 커다란 '나무 사자 인형'을 백 척의 군함에 잔뜩 싣고 갔어요. '항복하지 않으면 이 무서운 맹수를 풀어 너희를 사냥하겠다!'고 하자, 사자를 처음 본 섬나라 사람들은 깜짝 놀라 다치지 않고 신라와 평화롭게 하나가 되었답니다.
+              </p>
+
+              <!-- Microscope Lens section -->
+              <div class="mt-2 bg-white rounded-2xl p-4.5 card-shadow border-2 border-slate-900 flex flex-col gap-3">
+                <div class="flex justify-between items-center sm:flex-row flex-col gap-2">
+                  <span class="flex items-center gap-1.5 text-slate-950 text-xs font-black uppercase font-jua">
+                    <i data-lucide="file-text" class="w-4 h-4 text-sky-500"></i>
+                    움직일 수 없는 진짜 역사적 증거 서류
+                  </span>
+                  <button onclick="toggleLens()" class="text-xs font-jua text-rose-500 bg-rose-50 py-1 px-3.5 rounded-xl hover:scale-105 active:scale-95 transition border-2 border-slate-900 cursor-pointer flex items-center gap-1 shadow-sm">
+                    <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                    <span id="lens-btn-text">역사 돋보기 갖다대기! 🧐</span>
+                  </button>
+                </div>
+                <div id="hist-evidence" class="hidden bg-[#EFF6FF] p-3.5 rounded-xl border-2 border-dashed border-blue-300 text-blue-950 font-bold text-xs md:text-sm leading-relaxed transition-all">
+                  🔍 <strong>해독된 증거:</strong> 우리나라에서 가장 오래되고 유명한 역사책인 '삼국사기'(1145년 편찬) 신라본기 지증왕 13년 조에 명명백백하게 기록된 움직일 수 없는 진짜 역사적 사실이에요!
+                </div>
+              </div>
+            </div>
+
+            <!-- Virtual Theatre Imaginary -->
+            <div class="bg-slate-950/5 p-4 rounded-2xl border-2 border-dashed border-slate-900/10 flex flex-col gap-1 mt-1">
+              <span class="text-[10px] font-black text-slate-600 font-jua">🎨 꼬마 대원을 위한 머릿속 그림 극장</span>
+              <span id="hist-theatre" class="text-xs text-slate-800 font-bold">상상해 보세요: "나무로 정성스럽게 깎아 만든 수십 개의 사자 인형을 배 위에 싣고 위풍당당하게 바다를 건너가는 신라 사령관 이사부 장군"의 멋진 모습을요!</span>
+            </div>
+          </div>
+
+          <!-- Global supplementary map detail card -->
+          <div class="w-full max-w-3xl bg-[#FFFDF0] rounded-[32px] p-5.5 border-4 border-yellow-200 card-shadow">
+            <h4 class="text-base font-jua text-amber-900 flex items-center gap-1.5 mb-2">🎈 보너스 지식: 일본의 옛 역사 고지도 자백!</h4>
+            <p class="text-xs md:text-sm text-slate-800 font-bold leading-relaxed">
+              일본의 한자 학자 '하야시 시헤이'가 작성한 <strong>'삼국접양지도(1785)'</strong>에는 놀라운 사실이 숨겨져 있어요. 영토 획정을 쉽게 구분하려고 당시 조선 영토는 '황색(노란색)', 자신들의 땅은 '녹색'으로 세밀하게 구별해 칠했답니다. 이 귀중한 지도에서 울릉도와 그 옆의 독도는 <strong>완벽하게 고운 조선의 색인 '황색(노란색)'</strong>으로 일치되게 칠해져 있으며, 그 귀퉁이에는 한자로 '조선의 것(朝鮮の持)'이라고 크기와 글씨가 또렷하게 공증되어 있답니다!
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- [TAP 3] QUIZ TAB -->
+      <div id="tab-quiz" class="tab-content">
+        <div class="w-full max-w-3xl mx-auto bg-white rounded-[40px] border-4 border-blue-100 card-shadow overflow-hidden min-h-[480px] flex flex-col justify-between relative" id="quiz-main-card">
+          
+          <!-- 1) QUIZ START VIEW -->
+          <div id="quiz-start" class="flex flex-col items-center justify-center text-center p-8 md:p-12 gap-5 grow">
+            <div class="bg-yellow-105 p-5 rounded-3xl text-yellow-600 card-shadow border-2 border-slate-900">
+              <i data-lucide="trophy" class="w-14 h-14 text-yellow-600"></i>
+            </div>
+            <div class="flex flex-col gap-2">
+              <span class="text-xs font-black bg-rose-100 text-rose-700 px-4 py-1.5 rounded-full border border-slate-900 font-jua w-fit mx-auto shadow-sm">독도 어드벤처 챌린지!</span>
+              <h3 class="text-2xl md:text-3.5xl font-jua text-blue-900">명예 독도 영웅 대장 임명 퀴즈! 🏅</h3>
+              <p class="text-sm md:text-base text-slate-700 font-bold max-w-[420px] leading-relaxed mx-auto mt-1">
+                지도 지식과 역사 속 멋진 사실들을 바탕으로 한 5가지 재미있는 퀴즈에 도전하세요! 80점 이상을 통과하면 <strong>자랑스러운 가상 '독도 명예수호대장 임명장'</strong>을 무료로 발급받게 됩니다!
+              </p>
+            </div>
+            <button onclick="startQuiz()" class="px-7 py-3.5 bg-orange-500 text-white font-jua text-lg md:text-xl rounded-2xl border-2 border-slate-900 card-shadow hover:scale-105 transition active:scale-95 cursor-pointer mt-2">
+              대장 임명 퀴즈 도전하기! 🚀
+            </button>
+          </div>
+
+          <!-- 2) ACTIVE QUIZ VIEW -->
+          <div id="quiz-active" class="hidden flex-col justify-between p-6 md:p-8 grow">
+            <div>
+              <!-- Top bar progress -->
+              <div class="flex items-center justify-between gap-4 mb-5 bg-blue-50 p-3 rounded-2xl border-2 border-blue-100">
+                <span id="quiz-progress-text" class="text-xs font-black text-blue-900 font-jua">🚩 1 / 5 단계</span>
+                <div class="grow bg-white h-3.5 rounded-full overflow-hidden border-2 border-slate-900">
+                  <div id="quiz-progress-bar" class="bg-yellow-400 h-full border-r-2 border-slate-900 transition-all" style="width: 20%;"></div>
+                </div>
+                <span class="text-xs font-black text-rose-600 font-jua">현재 수호 점수 : <span id="quiz-score" class="font-bold">0</span>점</span>
+              </div>
+
+              <!-- Question box -->
+              <div class="bg-white p-5 rounded-2xl border-2 border-blue-100 card-shadow mb-4">
+                <h4 id="quiz-question-title" class="text-sm md:text-base font-jua text-blue-900 leading-snug">Q1. 질문을 로딩 중입니다...</h4>
+              </div>
+
+              <!-- Options -->
+              <div class="flex flex-col gap-2.5" id="quiz-options-container">
+                <!-- Buttons will be dynamic injected here -->
+              </div>
+
+              <!-- Answer explain -->
+              <div id="quiz-explain-card" class="hidden mt-4 p-4 rounded-xl border-2 flex flex-col gap-1 transition-all">
+                <span id="quiz-explain-status" class="font-jua text-sm flex items-center gap-1">🎉 정답입니다! 아주 든든해요!</span>
+                <p id="quiz-explain-body" class="text-xs md:text-sm font-bold text-slate-800 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- Bottom control bar -->
+            <div class="flex justify-between items-center gap-3 pt-4 border-t border-slate-100 mt-4">
+              <div id="quiz-hint-box" class="text-[11px] text-blue-950 bg-yellow-105 px-3.5 py-1.5 rounded-full border border-yellow-300 font-extrabold flex items-center gap-1 shadow-sm">
+                <span>💡 힌트:</span> <strong id="quiz-hint-text"></strong>
+              </div>
+              <button id="quiz-action-btn" onclick="submitQuizAnswer()" class="px-5 py-2.5 bg-slate-100 border-2 border-slate-900 text-slate-700 font-jua text-xs rounded-xl transition cursor-pointer">
+                정답 채점하기! 🎯
+              </button>
+            </div>
+          </div>
+
+          <!-- 3) RESULT VIEW -->
+          <div id="quiz-result" class="hidden flex-col items-center justify-center text-center p-8 md:p-12 gap-5 grow">
+            <div class="bg-emerald-50 p-5 rounded-3xl text-emerald-600 card-shadow border-2 border-slate-900">
+              <i data-lucide="award" class="w-16 h-16 text-emerald-600"></i>
+            </div>
+            <div class="flex flex-col gap-2">
+              <span class="text-xs font-black bg-emerald-100 text-emerald-800 px-4 py-1.5 rounded-full border border-emerald-300 font-jua w-fit mx-auto shadow-sm">종합 국가 보물 영토 수호 성공!</span>
+              <h3 class="text-2xl font-jua text-blue-900">최종 임무 달성 점수: <span id="quiz-final-score" class="text-orange-500 underline text-3xl font-bold">0점!</span></h3>
+              
+              <div class="flex gap-2.5 justify-center my-3" id="quiz-result-bullets">
+                <!-- Check bullets dynamically injected -->
+              </div>
+              
+              <p id="quiz-result-lead" class="text-xs md:text-sm text-slate-800 font-bold max-w-[390px] leading-relaxed mx-auto"></p>
+            </div>
+
+            <!-- Registry name -->
+            <div class="w-full max-w-sm bg-blue-50 p-4 rounded-xl border-2 border-blue-200 shadow-sm flex flex-col gap-1.5 text-left">
+              <label class="text-xs font-black text-blue-950 font-jua">🎖️ 임명장을 멋지게 수여받을 내 이름 기재:</label>
+              <input type="text" id="quiz-cert-name" placeholder="예: 대한민국 홍길동 수호대장" value="홍길동 수호대장" maxlength="15" class="w-full px-4 py-2 bg-white border-2 border-slate-900 rounded-xl font-bold text-center text-blue-950 text-sm">
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 w-full max-w-sm">
+              <button onclick="startQuiz()" class="grow py-2.5 bg-slate-100 text-slate-700 font-jua text-xs rounded-xl border-2 border-slate-900 hover:bg-slate-200 transition cursor-pointer">다시 모험하기 🔄</button>
+              <button onclick="issueCertificate()" class="grow py-2.5 bg-orange-500 text-white font-jua text-xs rounded-xl border-2 border-slate-900 hover:bg-orange-600 transition card-shadow-sm cursor-pointer">임명장 발급 📜</button>
+            </div>
+          </div>
+
+          <!-- 4) CERTIFICATE VIEW -->
+          <div id="quiz-cert" class="hidden flex-col justify-between p-6 md:p-8 shrink-0 bg-yellow-50/10 grow">
+            <div class="grow flex items-center justify-center p-2">
+              <div id="certificate-print-area" class="w-full max-w-md bg-white border-[10px] border-yellow-200 p-5 md:p-7 rounded-[32px] card-shadow relative text-center flex flex-col gap-4" style="background-image: radial-gradient(#fdf6e2 2px, transparent 2px); background-size: 20px 20px;">
+                <div class="absolute inset-0 border-2 border-dashed border-amber-300/30 rounded-2xl pointer-events-none m-3"></div>
+                <div class="flex justify-between items-center">
+                  <span class="text-[9px] font-mono font-black text-amber-700">임명 영장 제 DOKDO-2026-05호</span>
+                  <i data-lucide="sparkles" class="w-5 h-5 text-yellow-500 animate-pulse"></i>
+                </div>
+                
+                <h2 class="text-xl md:text-2xl font-jua text-amber-900">독도 명예수호대장 임명장 ✨</h2>
+                <div class="h-0.5 bg-amber-400 w-full mb-1"></div>
+
+                <div class="py-1">
+                  <span class="text-[10px] font-bold text-slate-400 block">수여 대상 대장 아동 대원</span>
+                  <h3 id="cert-decorated-name" class="text-lg md:text-xl font-jua text-slate-900 underline decoration-yellow-400 decoration-wavy underline-offset-4 font-black">김독도 대장님</h3>
+                </div>
+
+                <p class="text-xs md:text-sm text-slate-800 font-bold leading-relaxed break-keep px-2">
+                  위 대원은 동해안 보물의 섬인 대한민국 독도의 지리 백과, 깊은 역사 실록, 미래 에너지를 공부하는 퀴즈를 모두 성실한 노력으로 성적 격파 마스터하여 나라 사랑과 소중한 가치관을 입증하였습니다.<br><br>
+                  이에 귀한 평화 영토 주권을 대대로 안전하고 소중히 수호할 씩씩한 <strong>'대한민국 독도 영예 꼬마 대장'</strong>으로 임명수여합니다!
+                </p>
+
+                <div class="flex flex-col gap-0.5 mt-2">
+                  <span id="cert-issue-date" class="text-[11px] font-bold text-amber-800 font-mono">2026 년 5 월 27 일</span>
+                  <span class="text-xs font-jua text-amber-950">아기갈매기 독도리 & 수사자 아쿠아 영재 학교</span>
+                </div>
+
+                <div class="absolute bottom-3 right-3 bg-gradient-to-br from-yellow-400 to-amber-600 text-white font-jua text-[9px] w-12 h-12 rounded-full border-2 border-dashed border-white flex items-center justify-center transform rotate-12 shadow shadow-lg">
+                  대한민국
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-3 pt-3 border-t border-slate-200 mt-2">
+              <button onclick="backToResult()" class="flex-1 py-2.5 bg-slate-100 text-slate-700 font-jua text-xs rounded-xl border-2 border-slate-900 hover:bg-slate-200 transition cursor-pointer">이름 수정 ✍️</button>
+              <button onclick="shootCertificate()" class="flex-1 py-2.5 bg-orange-500 text-white font-jua text-xs rounded-xl border-2 border-slate-900 card-shadow-sm hover:bg-orange-600 transition flex items-center justify-center gap-1 cursor-pointer">
+                <i data-lucide="printer" class="w-4 h-4"></i>
+                화면에 보관하기! 📸
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- [TAP 4] CHAT TAB -->
+      <div id="tab-chat" class="tab-content">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          
+          <!-- Character Switch -->
+          <div class="lg:col-span-4 flex flex-col gap-6 justify-between">
+            <div class="bg-white rounded-[32px] p-5 border-4 border-blue-100 card-shadow flex flex-col gap-4">
+              <h4 class="text-sm font-black text-slate-800 flex items-center gap-1.5 font-jua">
+                <i data-lucide="sparkles" class="w-4.5 h-4.5 text-yellow-500"></i>
+                대화 파트너 마스코트 변경
+              </h4>
+              <div class="flex flex-col gap-3">
+                <button onclick="selectChatCharacter('dokdori')" id="chat-char-dokdori" class="p-3.5 rounded-2xl text-left border-2 flex items-center gap-3 bg-blue-50 border-blue-500 text-blue-900 scale-[1.01] card-shadow-sm transition-all cursor-pointer">
+                  <div class="w-12 h-12 rounded-full bg-blue-100 border border-slate-900 flex items-center justify-center text-2.5xl shrink-0 animate-bounce">🐣</div>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <span class="text-sm font-jua text-slate-900">갈매기 대장 '독도리'</span>
+                    <span class="text-[11px] text-slate-700 leading-tight font-bold truncate">등대 주소, 지리, 역사 사실 상식을 쫑알쫑알!</span>
+                  </div>
+                </button>
+                <button onclick="selectChatCharacter('gangchi')" id="chat-char-gangchi" class="p-3.5 rounded-2xl text-left border-2 flex items-center gap-3 bg-white border-slate-200 text-slate-500 transition-all cursor-pointer">
+                  <div class="w-12 h-12 rounded-full bg-amber-100 border border-slate-900 flex items-center justify-center text-2.5xl shrink-0">🦦</div>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <span class="text-sm font-jua text-slate-900">아기 바다사자 '강치'</span>
+                    <span class="text-[11px] text-slate-700 leading-tight font-bold truncate">동해 보물이랑 불타는얼음, 바다 생물 안내!</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Science guide rules -->
+            <div class="bg-[#EFF6FF] p-5 rounded-[32px] border-4 border-blue-100 text-xs text-blue-900 flex flex-col gap-2 card-shadow">
+              <span class="font-jua text-sm text-blue-900 flex items-center gap-1"><i data-lucide="alert-circle" class="w-4 h-4 text-blue-600"></i> 슬기로운 탐험 소통 조례</span>
+              <p class="leading-relaxed font-bold">
+                어린이 친구들! 독도가 우리의 아름다운 영토임을 세계에 당당하게 전하기 위해선, 구체적인 역사 서류와 과학적 보물 내용을 차근차근 배우는 것이 똑똑하고 멋지게 지키는 진짜 영웅의 비결이랍니다!
+              </p>
+            </div>
+          </div>
+
+          <!-- Conversation board -->
+          <div class="lg:col-span-8 flex flex-col justify-between bg-white rounded-[32px] p-4.5 border-4 border-slate-950 card-shadow h-[520px]">
+            <!-- MessageBox timeline stream -->
+            <div id="chat-stream" class="grow overflow-y-auto p-2 pr-3 flex flex-col gap-3.5">
+              <!-- Preset welcome messages dynamically inserted -->
+            </div>
+
+            <!-- Recommended question chips -->
+            <div class="p-3 bg-blue-50/70 border-2 border-blue-100 rounded-2xl mb-2.5 mt-1.5">
+              <span class="text-[10px] font-jua text-blue-900 block mb-1">🤔 수호 대장 추천 단골 질문:</span>
+              <div class="flex flex-wrap gap-1.5" id="chat-recommend-chips">
+                <!-- Chips will be dynamically toggled -->
+              </div>
+            </div>
+
+            <!-- Form controllers block input -->
+            <form onsubmit="event.preventDefault(); sendChatMessage();" class="flex gap-2.5 items-center">
+              <input type="text" id="chat-user-input" placeholder="독도리에게 궁금한 걸 이야기해 달라꾸! (예: 날씨 맑을때 보여?)" class="grow px-4 py-3 bg-slate-50 border-2 border-slate-900 rounded-xl text-xs md:text-sm font-bold focus:outline-none focus:border-blue-500 focus:bg-white transition-all shadow-inner">
+              <button type="submit" class="p-3 h-11 w-11 flex items-center justify-center bg-orange-500 hover:bg-orange-600 border-2 border-slate-900 active:scale-95 text-white rounded-xl card-shadow-sm transition cursor-pointer">
+                <i data-lucide="send" class="w-4.5 h-4.5 text-white"></i>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- [TAP 5] PEACE TAB -->
+      <div id="tab-peace" class="tab-content">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          
+          <!-- Postit configuration form -->
+          <div class="lg:col-span-4 bg-white rounded-[32px] p-5 border-4 border-blue-100 card-shadow flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <span class="text-xs font-black bg-yellow-100 text-yellow-850 px-3 py-1 rounded-full border border-yellow-300 font-jua w-fit">평화 우체통 📮</span>
+              <h3 class="text-xl md:text-2xl font-jua text-blue-900">다짐 엽서 부착하기</h3>
+              <p class="text-xs text-slate-700 font-bold leading-relaxed">
+                독도를 응원하는 꼬마 대원의 힘찬 각오를 예쁜 컬러 엽서 메모지에 적어 칠판에 붙여보세요! 마우스나 터치로 마음껏 위치를 옮길 수 있어요!
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-col gap-1">
+                <label class="text-xs font-black text-slate-800 font-jua">익명 영웅의 수호 대명</label>
+                <input type="text" id="post-author" placeholder="예: 대한민국 꼬마 수호자" maxlength="12" class="px-3.5 py-2 bg-slate-50 border-2 border-slate-900 rounded-xl font-bold text-slate-900 text-xs">
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between items-center mb-0.5">
+                  <label class="text-xs font-black text-slate-800 font-jua">엽서 다짐 내용</label>
+                  <button type="button" onclick="generateSloganMagic()" class="text-[10px] font-jua py-1 px-2.5 rounded bg-rose-50 text-rose-600 shadow-sm hover:bg-rose-100 border border-rose-300 cursor-pointer active:scale-95 transition-all">🪄 AI 엽서 자동 완성</button>
+                </div>
+                <textarea id="post-body" placeholder="독도를 사랑하는 나의 소중한 다짐을 적어줘요!" maxlength="100" rows="3" class="px-3.5 py-2 bg-slate-50 border-2 border-slate-900 rounded-xl font-bold text-slate-900 text-xs resize-none"></textarea>
+              </div>
+
+              <!-- Sticker stickers options -->
+              <div class="flex flex-col gap-1">
+                <label class="text-xs font-black text-slate-800 font-jua">엽서 스티커 데코</label>
+                <div class="flex flex-wrap gap-1.5 bg-slate-50 p-2 rounded-xl border border-slate-200" id="post-stickers-box">
+                  <!-- JS dynamically selected -->
+                </div>
+              </div>
+
+              <!-- Stick colors themes -->
+              <div class="flex flex-col gap-1">
+                <label class="text-xs font-black text-slate-800 font-jua">포스트잇 컬러 마법</label>
+                <div class="grid grid-cols-2 gap-1.5" id="post-colors-grid">
+                  <!-- JS dynamically loaded color themes -->
+                </div>
+              </div>
+
+              <button type="button" onclick="submitPeacePost()" class="w-full py-3 bg-orange-500 hover:bg-orange-600 border-2 border-slate-900 text-white font-jua text-xs rounded-xl card-shadow-sm transition active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer">
+                <i data-lucide="plus-circle" class="w-4 h-4 text-white"></i>
+                자유게시판에 메모지 부착! 📌
+              </button>
+            </div>
+          </div>
+
+          <!-- Board layout board canvas wrapper -->
+          <div class="lg:col-span-8 bg-[#1E3F35] rounded-[36px] p-5 card-shadow border-[10px] border-[#78350F] relative h-[500px]" style="background-image: radial-gradient(#153128 1px, transparent 1px); background-size: 16px 16px;">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-[#5F290B]"></div>
+            <div class="absolute top-3 left-3 bg-emerald-950/80 backdrop-blur px-3 py-1 rounded-full border border-slate-950 text-[10px] font-jua text-emerald-100 z-10 flex items-center gap-1 select-none">
+              <i data-lucide="shield" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span>독도 수호 대원의 평화 다짐 우체판</span>
+            </div>
+
+            <!-- Drag container -->
+            <div id="chalkboard-pane" class="w-full h-full relative overflow-hidden mt-4">
+              <!-- Drag sticky notes dynamically created -->
+            </div>
+            
+            <div class="absolute bottom-3 left-3 right-3 text-center text-[10px] text-emerald-200/50 font-bold font-jua pointer-events-none select-none">
+              🍀 모바일/태블릿 터치 화면 및 마우스 드래그로 스티커들의 자리를 자유롭게 옮겨보세요!
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- 3. Footer -->
+  <footer class="mt-16 text-center text-slate-400 text-xs font-black flex flex-col gap-1.5 max-w-sm mx-auto px-4 select-none">
+    <div class="flex justify-center items-center gap-1 leading-snug">
+      <i data-lucide="heart" class="w-4 h-4 text-rose-500 fill-rose-500 animate-pulse shrink-0"></i>
+      <span>아름다운 바다 우리 영토, 독도는 우리 조상의 얼이 담긴 자존심입니다!</span>
+    </div>
+    <span class="opacity-75">© 2026 초등 독도 탐험 학교 어드벤처 수호단 (바닐라 최적화)</span>
+  </footer>
+
+  <!-- Inline Core Business Logics -->
+  <script>
+    // -------------------------------------------------------------
+    // Global States & Configurations
+    // -------------------------------------------------------------
+    let currentTab = 'map';
+    let isNightMode = false;
+    let accumulatedEnergy = 0;
+    
+    // 1-1. Landmarks GIS VWorld
+    const LANDMARKS = [
+      { name: "독도 동도 (등대)", keywords: ["독도 공통", "독도", "등대", "독도등대", "동도", "dokdo", "dongdo"], lon: 131.8698, lat: 37.2423, zoom: 15, description: "아름다운 독도 등대와 경비대 사령부가 있는 동도 정상입니다! ⛰️" },
+      { name: "독도 서도 (물골)", keywords: ["서도", "물골", "seodo"], lon: 131.8668, lat: 37.2435, zoom: 15, description: "경사가 가파른 바위산과 맑은 민물이 솟는 물골이 있는 서도입니다! ⛰️" },
+      { name: "독도 선착장", keywords: ["선착장", "선착", "quay"], lon: 131.8696, lat: 37.2415, zoom: 16, description: "일반 국민들이 승선하여 독도 땅을 밟는 동도 밑 선착장입니다! 🚢" },
+      { name: "울릉도 성인봉", keywords: ["울릉도", "성인봉", "ulleungdo"], lon: 130.8634, lat: 37.4981, zoom: 12, description: "독도와 87.4km 근접한 울릉도의 주봉인 성인봉 등반 지형입니다! 🏔️" },
+      { name: "제주도 한라산 백록담", keywords: ["제주도", "제주", "한라산", "백록담", "jeju"], lon: 126.5292, lat: 33.3617, zoom: 11, description: "맑고 파란 호수를 기적같이 머금은 남한 최고봉 한라산 백록담입니다! 🌋" },
+      { name: "서울 남산타워", keywords: ["서울", "남산", "남산타워", "서울타워", "namsan"], lon: 126.9882, lat: 37.5512, zoom: 14, description: "서울의 심장부로 야경과 자연이 공존하는 사랑스러운 남산공원입니다! 🗼" },
+      { name: "경복궁 근정전", keywords: ["경복궁", "광화문", "근정전", "gyeongbokgung"], lon: 126.9770, lat: 37.5796, zoom: 14, description: "조선 왕조 전각 기와 지붕이 살아 숨 쉬는 유구한 궁궐 경복궁입니다! 🏯" },
+      { name: "부산 해운대 해수욕장", keywords: ["부산", "해운대", "해운대해수욕장", "광안리", "busan"], lon: 129.1604, lat: 35.1587, zoom: 13, description: "드넓은 모래사장과 고층 빌딩숲이 어우러진 부산의 아름다운 해안선입니다! 🏖️" },
+      { name: "북한 백두산 천지", keywords: ["백두산", "천지", "baekdu"], lon: 128.0581, lat: 42.0022, zoom: 11, description: "민족의 얼을 담아 잔잔하게 빛나는 영험한 백두산 천지 칼데라 호수입니다! 🏔️" }
+    ];
+
+    // Latitude Longitude to 3857 coordinates projection for V-WORLD
+    function latLonTo3857(lon, lat) {
+      let x = 6378137 * (lon * Math.PI / 180);
+      let y = 6378137 * Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI / 360)));
+      return { x: Math.round(x), y: Math.round(y) };
+    }
+
+    // 1-2. History cards data
+    const HISTORY_EVENTS = [
+      {
+        year: "512",
+        date: "서기 512년 (삼국시대)",
+        title: "이사부 장군의 '나무 사자 대작전'! 🦁",
+        hero: "지혜로운 신라 이사부 장군",
+        characterChat: "어흥~! 항복하지 않으면 무서운 사자 인형을 바다에 풀겠다꾸! 이 지혜로운 작전 덕분에 울릉도와 독도가 신라 땅의 역사가 되기 시작했어!",
+        content: "독도는 삼국시대부터 한반도의 영토가 되었어요! 신라 지증왕 시절, 지혜로운 이사부 장군님은 군인들이 다치지 않고 안전하게 우산국(울릉도와 독도) 사람들과 하나 되기 위해 아주 커다란 '나무 사자 인형'을 백 척의 군함에 잔뜩 싣고 갔어요. '항복하지 않으면 이 무서운 사자 야수를 풀어 너희를 혼내주겠다!'고 하자, 사자를 머리털 나고 처음 본 우산국 사람들은 깜짝 놀라 피를 흘리지 않고 신라 공인 영토로 평화롭게 동화되었답니다.",
+        evidence: "우리나라에서 가장 오래되고 유명한 역사책인 '삼국사기'(1145년 편찬) 신라본기 지증왕 13년 조에 명명백백하게 기록된 움직일 수 없는 진짜 역사적 사실이에요!",
+        theatre: "상상해 보세요: \"나무로 정성스럽게 깎아 만든 수십 개의 사자 인형을 배 위에 싣고 위풍당당하게 바다를 건너가는 신라 사령관 이사부 장군\"의 멋진 모습을요!"
+      },
+      {
+        year: "1454",
+        date: "서기 1454년 (조선 초기)",
+        title: "한글 전설 '세종실록 지리지'의 당당한 기록! 📖",
+        hero: "안용복과 수호 백성들",
+        characterChat: "울릉도와 독도 두 섬은 거리가 서로 멀지 않아 바람이 맑은 날에는 눈으로 서로를 아주 환하게 쳐다볼 수 있다고 한글 역사책에 딱 적혀있다꾸!",
+        content: "세종대왕님의 훌륭한 신료들이 편찬한 최고의 지리 백과사전인 '세종실록 지리지'(1454) 강원도 삼척도호부 울진현 조에는 독도에 관해 찬란하게 쓰여있어요. 바로 '우산(독도)과 무릉(울릉도) 두 섬이 현의 정동쪽 바다에 있다느니라. 두 섬이 서로 거리가 멀지 않아 날씨가 청명한 날에는 환하게 바라볼 수 있도다!'라고 명시되어 있어, 우리 조상들이 오래전부터 눈으로 관측하고 고유 영유해 왔음을 당당하게 자백해 줍니다.",
+        evidence: "조선 국가 공식 서적인 '세종실록지리지'(권153, 지리조 강원도 삼척도호부 울진현)에 또렷이 실려 있어, 전 세계 고증 학회에서도 꼼꼼히 검증하는 1등급 공식 보물 법률 실록이에요!",
+        theatre: "상상해 보세요: \"울릉도 산봉우리에 오른 조선의 관료가 붓과 먹을 들고 동쪽 바다 끝에 촉촉하게 솟아난 독도 바위섬의 모양을 한자로 한 줄 작성하는 모습\"을요!"
+      },
+      {
+        year: "1696",
+        date: "서기 1696년 (조선 숙종)",
+        title: "용감무쌍 백성 안용복 삼촌의 동해 영토 담판! 🛶",
+        hero: "평범했던 영웅 어부 안용복",
+        characterChat: "나는 영의정도, 장군도 아니었지만 우리 바다에서 고기를 잡다 침입한 일본 불법 어부들을 혼내주고 일본 관청까지 밀고 들어가 독도가 조선 국토라는 공식 약속 도장을 받아냈다오!",
+        content: "안용복 삼촌은 벼슬 높은 관리가 아닌 가난하고 소박한 동해바다 백성 어부였어요. 하지만 일본 어부들이 나라의 도장 없이 무단으로 울릉도와 독도 바다에 들어와 소중한 전복과 강치를 싹쓸이해가자 분노를 참지 못하고 일본 돗토리현 관아까지 당당히 밀고 올라갔어요! 관청 우두머리와 당당하게 영토 논리를 겨루어 '울릉도와 독도는 명백한 조선의 국토이니 일본인들의 항해와 어업을 영구 중지하겠다'라는 공식 항복 약속 서류를 받아내 지켜낸 민초의 짱 영웅이랍니다.",
+        evidence: "일본 측 가문 고문서인 '원록9병자년조선주착안(元祿九丙子年朝鮮舟着岸)' 및 실록에 안용복 삼촌의 당당한 영토 변론 진술 및 일본 정부 관원들의 영토 침입 인정 백서가 생생히 박제되어 있어요!",
+        theatre: "상상해 보세요: \"초라한 돛배 한 척을 타고 넓은 조선 동해 파도를 헤치며, 일본 도쿠가와 막부 영주들 앞에서 한반도 지도를 흔들며 호통을 치는 안용복 삼촌의 늠름한 포효\"를요!"
+      }
+    ];
+
+    let currentHistoryIndex = 0;
+
+    // 1-3. Quiz questions
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        question: "울릉도에서 독도까지 거리는 얼마나 될까요? 맑은 날엔 울릉도에서도 눈으로 보인답니다! 🛰️",
+        options: [
+          "약 10.5km (강아지와 동네 산책하는 거리)",
+          "약 87.4km (은빛 눈에 훤히 들여다보이는 거리)",
+          "약 550km (우주선 타고 가야 할 높은 우주 거리)",
+          "보이지 않아서 전혀 알 수 없어요!"
+        ],
+        answerIndex: 1,
+        explain: "맞아! 울릉도에서 독도는 단 87.4km 거리로 아주 가까워서 날씨가 맑으면 눈으로 보인단다! 반대로 일본 오키섬에서는 무려 157.5km로 너무나 멀어서 절대로 볼 수 없단다.",
+        hint: "울릉도에서 독도까지는 87.4 킬로미터(km)!"
+      },
+      {
+        id: 2,
+        question: "1500년 전 신라 시대, 배 위에 가득 실은 '무서운 나무 사자 인형' 🦁 지혜로 우산국을 신라 영토로 포용한 장군은 누구일까요?",
+        options: [
+          "경복궁 근정전 지은 장영실 삼촌",
+          "거북선을 발명한 이순신 장군님",
+          "지혜롭고 위대한 신라 이사부 장군님",
+          "비행기를 최초로 띄운 라이트 형제"
+        ],
+        answerIndex: 2,
+        explain: "정답이야! 이사부 장군님은 군인들이 다치지 않게 나무로 만든 무서운 사자 조각 인형을 거대하게 싣고 가 우산국(울릉도+독도) 사람들을 평화롭게 신품하게 수려하셨어!",
+        hint: "신라 장군 ○사부~ 지하에서 웃으신다!"
+      },
+      {
+        id: 3,
+        question: "독도 저 바다 깊은 해저 속에 꽁꽁 얼어붙어 있는 미래의 대체 청정 에너지로, 일명 '불타는 얼음'이라 불리는 과학 에너지 보물은 무엇일까요? 💎🔥",
+        options: [
+          "가스 하이드레이트 (미래 청정 에너지 보물)",
+          "메테오 다이아몬드 (우주의 단단한 원석 바위)",
+          "심해 화산 석탄 (바다 지하 까만 암석)",
+          "밤하늘 빛나는 무지개 산호초"
+        ],
+        answerIndex: 0,
+        explain: "딩동댕! 가스 하이드레이트(메탄 수화물)는 불을 붙이면 얼음에서 가스가 타오르는 초능력 물질로, 독도 밑 바닥에 대한민국 전 국민이 30년간 쓸 수 있을 만큼 가득 묻혀 있소!",
+        hint: "가스 하이***이*"
+      },
+      {
+        id: 4,
+        question: "조선시대 오징어 어부로서, 스스로 나라의 명예 수호를 위해 일본 막부 영주까지 찾아가 담판을 지은 영웅 영토 삼촌은 누구일까요? Canoeing🚣",
+        options: [
+          "백제 무령왕님",
+          "임진왜란 거북선 이순신 삼촌",
+          "소중한 백성 어부 안용복 삼촌",
+          "의열단 김민우 청년 투사"
+        ],
+        answerIndex: 2,
+        explain: "최고의 영웅이야! 안용복 삼촌은 요직 관료가 아닌 평범한 어부였음에도 스스로 나라의 자존심을 걸고 일본 관원을 혼내주어 울릉독도가 우리 땅임을 인정받아 왔어요!",
+        hint: "안○복 삼촌!"
+      },
+      {
+        id: 5,
+        question: "1877년 일본 정부의 최고 권력 국가기관(오늘날 내각총리대신 격)이 스스로 공식 날인하여 '독도는 조선 영토이고 일본과는 전혀 상관이 없다'고 인정한 이 문서는 무엇일까요? 📜🔒",
+        options: [
+          "대한제국 칙령 제41호 법문",
+          "세종임금 실록 지리지 보고서",
+          "태정관 지령 (太政官指令)",
+          "서양 아라비안 나이트 백사전"
+        ],
+        answerIndex: 2,
+        explain: "완벽하게 알고 있구나! '태정관 지령'은 일본이 '독도는 일본과 전혀 무관하다'는 사실을 국가 차원에서 공식 인정하고 날인한 역사적으로 아주 고마운 영토 포기 자백 문서란다!",
+        hint: "일본 최고 메이지 정부의 '태정● 지령'"
+      }
+    ];
+
+    let quizStep = 'start'; // start, quiz, result, cert
+    let activeQuestionIdx = 0;
+    let quizSelectedOptionIdx = null;
+    let quizAnswered = false;
+    let quizScore = 0;
+    let quizFinalResults = []; // boolean array
+
+    // 1-4. AI Chatbot system responses offline
+    let currentCharacter = 'dokdori';
+    let chatHistory = [];
+
+    const OFFLINE_CHAT_RESPONSES = {
+      dokdori: {
+        welcome: "안녕! 🐣 나는 매일 매일 독도 등대 위에 날아와 파도를 구경하는 장난꾸러기 아기 괭이갈매기 '독도리'라구 상봉해! 독도 지리나 신기한 옛날 역사에 대해 나한테 무엇이든 재미있게 물어봐줘! 내가 친절한 목소리로 지식을 쫑알쫑알 설명해줄게!",
+        keywords: [
+          { keys: ["주소", "번지", "도로명", "위치"], reply: "독도의 공식 번지 주소는 '경상북도 울릉군 울릉읍 독도안용복길(서도)' 과 '독도이사부길(동도)' 이야! 우편번호는 '40240'으로 진짜 우리 영토 전용 우편 주소와 번호를 당당히 쓰고 있단다! 📮" },
+          { keys: ["세종", "실록", "지리지", "조선"], reply: "세종실록 지리지(1454년) 강원도 삼척 울진현 조에는 '우산(독도)과 무릉(울릉도) 두 섬이 동해에 있느니라. 두 섬이 서로 거리가 가깝기 때문에 한낮 해가 예쁘고 맑은 날에는 육안으로도 서로를 또랑또랑하게 쳐다볼 수 있느니라'라고 명기되어 있어! 조상님들 만세라구! 📖" },
+          { keys: ["이사부", "사자", "나무", "신라"], reply: "신라 지증왕 13년(서기 512년)에 이사부 장군님은 용감하되 무모한 우산국 백성들을 구하고 씩씩하게 영토를 묶기 위해 '나무로 만든 커다란 사자 인형'을 백 척의 군함에 늘어 세웠어! '항복을 평화롭게 하지 않으면 무서운 사자 야수를 풀어 버리겠다!' 하니, 겁먹은 주민들이 안전하게 귀순하여 한반도 역사가 되었단다! 🦁" },
+          { keys: ["독도리", "누구", "새", "갈매기"], reply: "나는 독도에서 자란 전설의 아기 괭 갈매기 '독도리' 대장이야! 노란 부리에 등은 은빛 회색! 울음소리가 아기 고양이처럼 아옹아옹~ 해서 괭이갈매기라고 불러! 머리가 똑똑해 과학 책을 다 외웠다꾸! 🐣" },
+          { keys: ["크기", "면적", "높이", "바위"], reply: "독도는 동도와 서도의 대표 2개 섬 주위로 89개의 자잘한 아동 바위 동생들이 다 함께 손잡고 있는 모습이야! 총면적은 약 18만 7,554 제곱미터로 생각보다 거대하며, 화산 활동으로 아주 우람하게 태어난 강인한 섬이란다! 🏔️" },
+          { keys: ["날씨", "보여", "보이나요", "울릉도"], reply: "맞아! 울릉도의 높고 시원한 산봉우리에 오르면 정말 맑은 봄, 가을 하늘날에는 독도의 실물 모양이 수평선 너머로 아롱아롱 아주 선명하게 수려하게 눈에 들여다보여! 그래서 옛 조선 지리와 어부들이 자발적으로 알아채 보위할 수 있었어! ☀️" }
+        ],
+        fallback: "우와! 그 질문 아주 예리한 탐구 질문이구만! 독도는 우리 동해를 밝혀주는 고운 꽃밭이자 한반도의 아름다운 영토야! 다른 질문도 주면 성실히 쫑알거려 말해줄 테니 물어봐주오! 🐣💎"
+      },
+      gangchi: {
+        welcome: "안용! 🦦🐟 나는 세차게 부서지는 파도를 타고 독도 해저 동굴에서 수영해 올라온 귀염둥이 바다사자 '강치'라고 하오! 독도 앞바다 오징어 이야기, 불타는 얼음이나 기묘한 전설들이 궁금하면 나한테 다 일러바치라오! 씩씩하게 알려주겠오!",
+        keywords: [
+          { keys: ["얼음", "가스", "하이드레이트", "에너지"], reply: "독도 깊은 모래바닥 삼천미터 밑에는 천연가스 메탄과 맑은 심해 물이 엄청난 차가운 압력으로 꽁꽁 엉겨 붙어 만들어진 고체 에너지인 '가스 하이드레이트'가 묻혀있오! 성냥불을 갖다대면 눈처럼 녹으면서 파랗게 불타오르는 일명 '불타는 조개 얼음'이지요! 대한민국 전 국민이 삼십 년은 쓸 분량의 보물이오! 🔥💎" },
+          { keys: ["안용복", "어부", "돗토리", "담판"], reply: "안용복 삼촌은 임진왜란 이후 평범한 오징어 어부였지만, 우리 허락 없이 독도에서 전복을 도둑질하던 일본 불법 어부와 해적들을 일갈하려 스스로 일본 사령부 관아까지 직진하여 조선 울릉 독도 주권을 자필 공증 받아 서약 받아낸 최고의 용맹 백성 삼촌입니다! 🛶⚓" },
+          { keys: ["강치", "바다사자", "동물", "친구"], reply: "나 강치 삼촌은 동해 독도를 꼬리로 치며 헤엄치던 귀여운 독도 바다사자라오! 옛날에는 수만 마리가 옹기종기 등대 바위에 누워서 일광욕 선탠을 즐기며 행복하게 노래를 부르는 평화동물 유토피아 조개섬이었답니다! 🦦🌊" },
+          { keys: ["고기", "어장", "조경", "오징어"], reply: "독도 주변은 남쪽 한여름 뜨거운 대마난류와 북쪽 심야 시베리아 차가운 리만 한류 바닷물이 서로 와락 껴안아 소용돌이치는 황금 '조경수역' 어장이오! 고운 플랑크톤 밥이 풍성해서 오징어, 대구, 게, 명태 형제들이 매일 밤 야시장 축제를 벌인다오! 🐟🦑" },
+          { keys: ["일본", "주장", "왜", "역사"], reply: "일본 고문헌인 '삼국접양지도(1785)'와 메이지 정부 총리 내각 문서인 '태정관 지령(1877)'에서도 '울릉도와 독도는 조선의 땅이므로 일본 백성은 항해를 절대 엄금한다'고 자필 자백 공증 날인을 했답니다. 독도는 완벽한 대한민국 평화 영토이오! 🇰🇷" }
+        ],
+        fallback: "하하하! 정말 재미있는 수호 사자 탐색이오! 깊은 동해의 소중한 생태계와 가스 하이드레이트 얼음 주권에 대해 더 알고 싶은 상식이 있다면 무엇이든 신나게 보채 물어보시오! 🦦🐚"
+      }
+    };
+
+    // 1-5. Peace stick colors and slogans presets
+    const POST_COLORS = [
+      { class: "bg-[#FFFDF0] border-amber-300 text-amber-950", label: "노랑 💛" },
+      { class: "bg-[#FFF5F5] border-rose-300 text-rose-950", label: "러블리 핑크 💖" },
+      { class: "bg-[#F0FDF4] border-emerald-300 text-emerald-950", label: "요정 연두 💚" },
+      { class: "bg-[#EFF6FF] border-blue-300 text-blue-950", label: "동해 바다 💙" }
+    ];
+
+    const POST_STICKERS = ["🐣", "🦦", "⛰️", "🇰🇷", "💖", "🐟", "🍤", "🦑", "🦁", "🎈"];
+
+    let selectedSloganColor = POST_COLORS[0].class;
+    let selectedSloganEmoji = POST_STICKERS[0];
+    let slogansArray = [];
+
+    // Pre-made AI slogans generator lines
+    const SLOGAN_MAGIC_PRESETS = [
+      "독도는 옛 세종대왕 책에도 또렷이 박힌 아름다운 대한민국의 보물 보금자리입니다! 🏝️",
+      "안용복 삼촌과 이사부 장군의 지혜로운 용기로 씩씩하게 지켜온 고마운 동해의 불꽃입니다! 🇰🇷",
+      "바다사자 강치가 맑은 독도 등대 바위 밑에서 자유롭게 헤엄쳐 노는 평화 생태 유토피아! 🌱",
+      "미래의 청정에너지 불타는 얼음도 품어주는 나라의 소중한 미래 과학 전초 기지입니다! ⚡",
+      "가장 맑은 동해바다 해지는 저녁에도 소중한 우리 등대와 함께 밤하늘 우주를 지켜낼래요! 🌟"
+    ];
+    let sloganPresetIdx = 0;
+
+
+    // -------------------------------------------------------------
+    // Core Functions
+    // -------------------------------------------------------------
+
+    // Initialize application on load
+    window.addEventListener('DOMContentLoaded', () => {
+      // Re-initialize lucide icons
+      lucide.createIcons();
+
+      // Retrieve local records
+      const savedEnergy = localStorage.getItem('dokdo_energy_accum');
+      if (savedEnergy) {
+        accumulatedEnergy = parseInt(savedEnergy);
+        document.getElementById('energy-counter').innerText = accumulatedEnergy;
+      }
+
+      // Load peace guestbook postcards
+      loadPeacePostcards();
+      
+      // Load initial chat Welcome msg
+      selectChatCharacter('dokdori');
+
+      // Initialize default recommended questions
+      toggleChatQuestionChips();
+    });
+
+    // Night Mode Controller
+    function toggleNightMode() {
+      isNightMode = !isNightMode;
+      const body = document.getElementById('app-body');
+      const header = document.getElementById('app-header');
+      const nightBtn = document.getElementById('nightmode-btn');
+      const nightText = document.getElementById('nightmode-text');
+      const nightIcon = document.getElementById('night-icon');
+      const hero = document.getElementById('hero-banner');
+      const heroTitle = document.getElementById('hero-title');
+      const heroDesc = document.getElementById('hero-desc');
+      const heroSub = document.getElementById('hero-sub');
+
+      if (isNightMode) {
+        body.classList.remove('bg-[#F0F9FF]', 'text-slate-900');
+        body.classList.add('bg-slate-950', 'text-slate-100');
+        
+        header.classList.remove('bg-white/80', 'border-blue-100');
+        header.classList.add('bg-slate-900/40', 'border-slate-800');
+        
+        nightBtn.classList.remove('bg-white', 'border-blue-500', 'text-blue-900');
+        nightBtn.classList.add('bg-slate-800', 'border-indigo-750', 'text-slate-100');
+        nightText.innerText = "독도의 별밤 우주 🌌";
+        nightIcon.setAttribute('data-lucide', 'moon');
+        nightIcon.className = "w-4 h-4 text-yellow-400 fill-yellow-400 animate-pulse";
+
+        hero.classList.remove('bg-white', 'border-blue-100');
+        hero.classList.add('bg-gradient-to-r', 'from-indigo-950', 'via-purple-950', 'to-slate-900', 'border-indigo-900/40');
+        heroTitle.classList.add('text-white');
+        heroDesc.classList.remove('text-blue-950/80');
+        heroDesc.classList.add('text-slate-300');
+        heroSub.classList.remove('bg-blue-5', 'text-blue-700');
+        heroSub.classList.add('bg-white/20', 'text-white');
+      } else {
+        body.classList.remove('bg-slate-950', 'text-slate-100');
+        body.classList.add('bg-[#F0F9FF]', 'text-slate-900');
+        
+        header.classList.remove('bg-slate-900/40', 'border-slate-800');
+        header.classList.add('bg-white/80', 'border-blue-100');
+        
+        nightBtn.classList.remove('bg-slate-800', 'border-indigo-750', 'text-slate-100');
+        nightBtn.classList.add('bg-white', 'border-blue-500', 'text-blue-900');
+        nightText.innerText = "독도의 맑은 청명 낮 ☀️";
+        nightIcon.setAttribute('data-lucide', 'sun');
+        nightIcon.className = "w-4 h-4 text-amber-500 fill-amber-500 animate-spin-slow";
+
+        hero.classList.remove('bg-gradient-to-r', 'from-indigo-950', 'via-purple-950', 'to-slate-900', 'border-indigo-900/40');
+        hero.classList.add('bg-white', 'border-blue-100');
+        heroTitle.classList.remove('text-white');
+        heroDesc.classList.remove('text-slate-300');
+        heroDesc.classList.add('text-blue-950/80');
+        heroSub.classList.remove('bg-white/20', 'text-white');
+        heroSub.classList.add('bg-blue-50', 'text-blue-700');
+      }
+      lucide.createIcons();
+    }
+
+    // Tab Switches
+    function switchTab(tabId) {
+      if (tabId === currentTab) return;
+      currentTab = tabId;
+
+      // Hide all contents
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      // Show chosen output
+      document.getElementById(`tab-${tabId}`).classList.add('active');
+
+      // Update navbar state
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.className = "tab-btn py-3 px-2 rounded-2xl flex flex-col sm:flex-row items-center justify-center gap-2 text-xs md:text-sm font-jua border-2 bg-white text-blue-900 border-slate-100 hover:bg-slate-50 cursor-pointer";
+      });
+
+      const activeBtn = document.getElementById(`btn-${tabId}`);
+      activeBtn.className = "tab-btn py-3 px-2 rounded-2xl flex flex-col sm:flex-row items-center justify-center gap-2 text-xs md:text-sm font-jua border-2 bg-blue-500 text-white border-blue-600 scale-[1.02] cursor-pointer";
+    }
+
+    // -------------------------------------------------------------
+    // TAP 1 (MAP)
+    // -------------------------------------------------------------
+
+    // Harvest Energy Clicker Game
+    function harvestEnergy() {
+      accumulatedEnergy += 10;
+      document.getElementById('energy-counter').innerText = accumulatedEnergy;
+      localStorage.setItem('dokdo_energy_accum', accumulatedEnergy);
+
+      // Cute toast response effect
+      console.log('Energy mined! total : ' + accumulatedEnergy);
+    }
+
+    // Search landmark from search bounds
+    function searchLandmark() {
+      const input = document.getElementById('map-search-input').value.trim();
+      if (!input) return;
+
+      let found = null;
+      for (let l of LANDMARKS) {
+        if (l.name.includes(input) || l.keywords.some(k => input.toLowerCase().includes(k))) {
+          found = l;
+          break;
+        }
+      }
+
+      if (found) {
+        flyTo(found.lon, found.lat, found.zoom, found.name + " (" + found.description + ")");
+      } else {
+        document.getElementById('vworld-message').innerHTML = `⚠️ 입력하신 명소 <strong>'${input}'</strong> 지형은 탐험대 데이터베이스에 없습니다. 아래 독도 동도, 서도, 울릉도, 서울 등의 빠른 바로가기로 비행해보세요!`;
+      }
+    }
+
+    // Smooth navigation fly to GIS
+    function flyTo(lon, lat, zoom, textMsg) {
+      // Coordinate transform EPSG:4326 -> EPSG:3857 for Vworld frame projection
+      const projected = latLonTo3857(lon, lat);
+      const iframe = document.getElementById('vworld-iframe');
+      
+      iframe.src = `https://map.vworld.kr/map/maps.do?mapMode=3d&center=${projected.x},${projected.y}&zoom=${zoom}`;
+      document.getElementById('vworld-message').innerHTML = `🛸 <strong>비행 완료:</strong> 현재 <strong>${textMsg}</strong> 지상을 초속 비행 관람 위성 모드로 선회 중입니다!`;
+    }
+
+
+    // -------------------------------------------------------------
+    // TAP 2 (HISTORY)
+    // -------------------------------------------------------------
+
+    function selectHistory(idx) {
+      currentHistoryIndex = idx;
+      const data = HISTORY_EVENTS[idx];
+
+      // Reset menu button highlights
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById(`hist-dot-${i}`);
+        btn.className = "z-10 px-3.5 py-1.5 rounded-xl text-xs font-jua transition border-2 bg-white text-slate-500 border-slate-200 hover:border-slate-900 cursor-pointer";
+      }
+
+      const activeBtn = document.getElementById(`hist-dot-${idx}`);
+      activeBtn.className = "z-10 px-3.5 py-1.5 rounded-xl text-xs font-jua transition border-2 bg-blue-500 text-white border-blue-600 scale-102 card-shadow-sm cursor-pointer";
+
+      // Render details
+      document.getElementById('hist-giant-year').innerText = data.year;
+      document.getElementById('hist-date').innerText = data.date;
+      document.getElementById('hist-hero').innerText = data.hero;
+      document.getElementById('hist-title').innerText = data.title;
+      document.getElementById('hist-chat').innerText = `"${data.characterChat}"`;
+      document.getElementById('hist-desc').innerText = data.content;
+      document.getElementById('hist-evidence').innerHTML = `🔍 <strong>해독된 증거:</strong> ${data.evidence}`;
+      document.getElementById('hist-theatre').innerText = `상상해 보세요: "${data.theatre}"`;
+
+      // Hide microscope by default
+      document.getElementById('hist-evidence').classList.add('hidden');
+      document.getElementById('lens-btn-text').innerText = "역사 돋보기 갖다대기! 🧐";
+    }
+
+    function prevHistory() {
+      let idx = currentHistoryIndex - 1;
+      if (idx < 0) idx = HISTORY_EVENTS.length - 1;
+      selectHistory(idx);
+    }
+
+    function nextHistory() {
+      let idx = currentHistoryIndex + 1;
+      if (idx >= HISTORY_EVENTS.length) idx = 0;
+      selectHistory(idx);
+    }
+
+    // Microscope toggle helper
+    function toggleLens() {
+      const box = document.getElementById('hist-evidence');
+      const btnText = document.getElementById('lens-btn-text');
+      if (box.classList.contains('hidden')) {
+        box.classList.remove('hidden');
+        btnText.innerText = "돋보기 치우기! 🙈";
+      } else {
+        box.classList.add('hidden');
+        btnText.innerText = "역사 돋보기 갖다대기! 🧐";
+      }
+    }
+
+
+    // -------------------------------------------------------------
+    // TAP 3 (QUIZ)
+    // -------------------------------------------------------------
+
+    function startQuiz() {
+      quizStep = 'quiz';
+      activeQuestionIdx = 0;
+      quizSelectedOptionIdx = null;
+      quizAnswered = false;
+      quizScore = 0;
+      quizFinalResults = [];
+
+      document.getElementById('quiz-score').innerText = quizScore;
+      renderActiveQuizStep();
+
+      document.getElementById('quiz-start').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-cert').classList.add('hidden');
+    }
+
+    function renderActiveQuizStep() {
+      const q = QUIZ_QUESTIONS[activeQuestionIdx];
+      quizSelectedOptionIdx = null;
+      quizAnswered = false;
+
+      // Update question text
+      document.getElementById('quiz-progress-text').innerText = `🚩 ${activeQuestionIdx + 1} / 5 단계`;
+      const percentage = ((activeQuestionIdx + 1) / 5) * 100;
+      document.getElementById('quiz-progress-bar').style.width = `${percentage}%`;
+
+      document.getElementById('quiz-question-title').innerText = `Q${q.id}. ${q.question}`;
+      document.getElementById('quiz-hint-text').innerText = q.hint;
+
+      // Clear choices
+      const optionsContainer = document.getElementById('quiz-options-container');
+      optionsContainer.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = "w-full p-4 rounded-2xl text-left text-sm md:text-base border-2 border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/10 text-slate-800 font-bold transition-all card-shadow-sm flex items-center justify-between cursor-pointer";
+        btn.innerHTML = `<span>${opt}</span>`;
+        btn.onclick = () => selectQuizOption(idx);
+        optionsContainer.appendChild(btn);
+      });
+
+      // Reset status area
+      document.getElementById('quiz-explain-card').classList.add('hidden');
+
+      // Submit btn is grayed
+      const submitBtn = document.getElementById('quiz-action-btn');
+      submitBtn.innerText = "정답 채점하기! 🎯";
+      submitBtn.className = "px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-400 font-jua text-xs rounded-xl border-2 border-slate-900 transition cursor-pointer opacity-50 pointer-events-none";
+    }
+
+    function selectQuizOption(idx) {
+      if (quizAnswered) return;
+      quizSelectedOptionIdx = idx;
+
+      const container = document.getElementById('quiz-options-container');
+      const buttons = container.querySelectorAll('button');
+
+      buttons.forEach((btn, bidx) => {
+        if (bidx === idx) {
+          btn.className = "w-full p-4 rounded-2xl text-left text-sm md:text-base border-2 border-blue-500 bg-blue-50/50 text-blue-950 font-bold scale-[1.01] transition-all card-shadow-sm flex items-center justify-between cursor-pointer";
+        } else {
+          btn.className = "w-full p-4 rounded-2xl text-left text-sm md:text-base border-2 border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/10 text-slate-800 font-bold transition-all card-shadow-sm flex items-center justify-between cursor-pointer";
+        }
+      });
+
+      // Enable submit btn
+      const submitBtn = document.getElementById('quiz-action-btn');
+      submitBtn.className = "px-5 py-2.5 bg-blue-500 hover:bg-blue-600 text-white font-jua text-xs rounded-xl border-2 border-slate-900 transition card-shadow-sm cursor-pointer";
+    }
+
+    function submitQuizAnswer() {
+      if (quizSelectedOptionIdx === null || quizAnswered) return;
+      quizAnswered = true;
+
+      const q = QUIZ_QUESTIONS[activeQuestionIdx];
+      const isCorrect = (quizSelectedOptionIdx === q.answerIndex);
+
+      if (isCorrect) {
+        quizScore += 20;
+        document.getElementById('quiz-score').innerText = quizScore;
+      }
+      quizFinalResults.push(isCorrect);
+
+      // Highlight options
+      const container = document.getElementById('quiz-options-container');
+      const buttons = container.querySelectorAll('button');
+
+      buttons.forEach((btn, bidx) => {
+        if (bidx === q.answerIndex) {
+          btn.className = "w-full p-4 rounded-2xl text-left text-sm md:text-base border-2 border-emerald-500 bg-[#ECFDF5] text-emerald-950 font-bold scale-[1.01] transition-all card-shadow flex items-center justify-between cursor-pointer";
+          btn.innerHTML += `<i data-lucide="check-circle" class="w-5 h-5 text-emerald-600 shrink-0 select-none"></i>`;
+        } else if (bidx === quizSelectedOptionIdx) {
+          btn.className = "w-full p-4 rounded-2xl text-left text-sm md:text-base border-2 border-rose-500 bg-[#FFF5F5] text-rose-950 transition-all card-shadow flex items-center justify-between cursor-pointer";
+          btn.innerHTML += `<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 shrink-0 select-none"></i>`;
+        } else {
+          btn.className = "w-full p-4 rounded-2xl text-left text-sm md:text-base border border-slate-200 bg-slate-50 text-slate-400 pointer-events-none opacity-60 transition-all flex items-center justify-between";
+        }
+      });
+      lucide.createIcons();
+
+      // Show explain card
+      const expCard = document.getElementById('quiz-explain-card');
+      const expStatus = document.getElementById('quiz-explain-status');
+      const expBody = document.getElementById('quiz-explain-body');
+
+      expCard.classList.remove('hidden');
+      if (isCorrect) {
+        expCard.className = "mt-4 p-4 rounded-xl border-2 bg-[#EFF6FF] text-blue-950 border-blue-300 flex flex-col gap-1";
+        expStatus.innerHTML = "🎉 정답입니다! 아주 씩씩한 영토 장군이네요!";
+      } else {
+        expCard.className = "mt-4 p-4 rounded-xl border-2 bg-[#FFFBEB] text-amber-950 border-amber-300 flex flex-col gap-1";
+        expStatus.innerHTML = "😭 아쉬워요! 이번 기회에 더 똑똑한 수호 상식을 배웠어요!";
+      }
+      expBody.innerText = q.explain;
+
+      // Change submit button to Next question
+      const actionBtn = document.getElementById('quiz-action-btn');
+      actionBtn.innerText = (activeQuestionIdx === 4) ? "최종 모험 결과 확인 👑" : "다음 퀴즈로 고고! 👉";
+      actionBtn.className = "px-5 py-2.5 bg-orange-500 hover:bg-orange-600 border-2 border-slate-900 text-white font-jua text-xs rounded-xl card-shadow-sm transition cursor-pointer";
+      actionBtn.onclick = () => proceedNextQuestion();
+    }
+
+    function proceedNextQuestion() {
+      if (activeQuestionIdx < 4) {
+        activeQuestionIdx++;
+        renderActiveQuizStep();
+        // Bind action button back to evaluate
+        const actionBtn = document.getElementById('quiz-action-btn');
+        actionBtn.onclick = () => submitQuizAnswer();
+      } else {
+        showQuizResults();
+      }
+    }
+
+    function showQuizResults() {
+      quizStep = 'result';
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-result').classList.remove('hidden');
+
+      // Set score texts
+      document.getElementById('quiz-final-score').innerText = `${quizScore}점!`;
+      
+      const bulletsBox = document.getElementById('quiz-result-bullets');
+      bulletsBox.innerHTML = '';
+      quizFinalResults.forEach((res, i) => {
+        const span = document.createElement('span');
+        span.className = `w-8 h-8 rounded-full flex items-center justify-center text-sm font-jua border-2 border-slate-900 card-shadow-sm ${res ? 'bg-emerald-400 text-white' : 'bg-rose-400 text-white'}`;
+        span.innerText = i + 1;
+        bulletsBox.appendChild(span);
+      });
+
+      const lead = document.getElementById('quiz-result-lead');
+      if (quizScore >= 80) {
+        lead.innerText = "훌륭해요! 독도의 모든 역사와 과학 보물을 완벽하게 격파하셨군요! 영예로운 '독도 명예수호대장' 임명장을 즉시 품에 발급받아 가십시오!";
+      } else {
+        lead.innerText = "멋지게 해내셨습니다! 아깝게 틀린 상식들도 조국을 지켜줄 소중한 주춧돌이랍니다! 임명장을 발급받아 수호를 맹세해보세요!";
+      }
+    }
+
+    function issueCertificate() {
+      const childNameInput = document.getElementById('quiz-cert-name').value.trim();
+      if (!childNameInput) {
+        alert("상장에 멋지게 기재할 대원의 수호 이름을 적어주라꾸! 🖋️");
+        return;
+      }
+
+      quizStep = 'cert';
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-cert').classList.remove('hidden');
+
+      document.getElementById('cert-decorated-name').innerText = `${childNameInput} 대장님`;
+      
+      // Stamp year-month-day
+      const today = new Date();
+      document.getElementById('cert-issue-date').innerText = `${today.getFullYear()} 년 ${today.getMonth() + 1} 월 ${today.getDate()} 일`;
+    }
+
+    function backToResult() {
+      quizStep = 'result';
+      document.getElementById('quiz-cert').classList.add('hidden');
+      document.getElementById('quiz-result').classList.remove('hidden');
+    }
+
+    function shootCertificate() {
+      alert("정말 멋지고 씩씩합니다! 🎖️ 이 임명장 화면을 스마트폰이나 컴퓨터의 '화면 캡쳐(스크린샷)' 기능으로 찰칵 저장하여 든든한 증서 가치로 평생 간직하세요! 📸💥");
+    }
+
+
+    // -------------------------------------------------------------
+    // TAP 4 (CHAT WITH LIVE API CONNECTION & OFFLINE PRESETS)
+    // -------------------------------------------------------------
+
+    function selectChatCharacter(charId) {
+      currentCharacter = charId;
+      
+      // Toggle side list visual
+      const dokBtn = document.getElementById('chat-char-dokdori');
+      const gangBtn = document.getElementById('chat-char-gangchi');
+
+      if (charId === 'dokdori') {
+        dokBtn.className = "p-3.5 rounded-2xl text-left border-2 flex items-center gap-3 bg-blue-50 border-blue-500 text-blue-900 scale-[1.01] card-shadow-sm transition-all cursor-pointer";
+        gangBtn.className = "p-3.5 rounded-2xl text-left border-2 flex items-center gap-3 bg-white border-slate-200 text-slate-500 hover:border-slate-300 transition-all cursor-pointer";
+        document.getElementById('chat-user-input').placeholder = "갈매기 독도리에게 궁금한 걸 이야기해 달라꾸! (예: 날씨 맑을때 보여?)";
+      } else {
+        dokBtn.className = "p-3.5 rounded-2xl text-left border-2 flex items-center gap-3 bg-white border-slate-200 text-slate-500 hover:border-slate-300 transition-all cursor-pointer";
+        gangBtn.className = "p-3.5 rounded-2xl text-left border-2 flex items-center gap-3 bg-amber-50 border-amber-400 text-amber-950 scale-[1.01] card-shadow-sm transition-all cursor-pointer";
+        document.getElementById('chat-user-input').placeholder = "귀여운 아기물개 강치에게 바다 보물에 대해 질문해오!";
+      }
+
+      // Re-populate Welcome message
+      chatHistory = [
+        { role: 'assistant', content: OFFLINE_CHAT_RESPONSES[charId].welcome }
+      ];
+      renderChatTimeline();
+      toggleChatQuestionChips();
+    }
+
+    function toggleChatQuestionChips() {
+      const parent = document.getElementById('chat-recommend-chips');
+      parent.innerHTML = '';
+      
+      const recs = {
+        dokdori: [
+          { text: "독도 도로명 주소가 뭐야? 📮", q: "독도 전용 도로명 주소와 우편번호 가르쳐줘!" },
+          { text: "세종실록지리지 역사 기록 📖", q: "세종실록지리지에는 독도에 관해 뭐라고 한글 기록되어 있어?" },
+          { text: "나무사자 대작전 스토리 🦁", q: "이사부 장군의 배머리 나무사자 작전 영토 귀순 스토리 들려줘!" }
+        ],
+        gangchi: [
+          { text: "불타는 얼음 미래 광물 🔥", q: "가스 하이드레이트 불타는 얼고 청정에너지가 뭐야?" },
+          { text: "오징어 모이는 조경수역어장 🐟", q: "따뜻한 바다 차가운 바다가 합쳐지는 조경수역은 어떤 보물이야?" },
+          { text: "어부 안용복 막부 담판 Canoe🛶", q: "백성 어부 안용복 삼촌이 일본 관아까지 가서 혼낸 영토 담판 역사!" }
+        ]
+      }[currentCharacter];
+
+      recs.forEach(r => {
+        const chip = document.createElement('button');
+        chip.type = "button";
+        chip.className = "text-xs font-bold text-blue-900 bg-white border-2 border-slate-900 hover:bg-slate-100 tracking-tight py-1.5 px-3.5 rounded-full cursor-pointer active:scale-95 transition-all card-shadow-sm";
+        chip.innerText = r.text;
+        chip.onclick = () => handleSendMessage(r.q);
+        parent.appendChild(chip);
+      });
+    }
+
+    function renderChatTimeline() {
+      const stream = document.getElementById('chat-stream');
+      stream.innerHTML = '';
+
+      chatHistory.forEach(msg => {
+        const wrap = document.createElement('div');
+        const flexDir = msg.role === 'user' ? 'ml-auto flex-row-reverse' : 'mr-auto';
+        wrap.className = `flex gap-3 max-w-[85%] ${flexDir}`;
+
+        const avatar = currentCharacter === 'dokdori' ? '🐣' : '🦦';
+        const profileStr = currentCharacter === 'dokdori' ? '갈매기 독도리 대장' : '바다사자 아쿠아 강치';
+
+        let innerCode = '';
+        if (msg.role !== 'user') {
+          innerCode += `<div class="w-11 h-11 rounded-full overflow-hidden bg-sky-50 card-shadow-sm border-2 border-slate-900 shrink-0 flex items-center justify-center text-2xl font-bold select-none">${avatar}</div>`;
+        }
+
+        innerCode += `
+          <div class="flex flex-col gap-0.5">
+            ${msg.role!=='user' ? `<span class="text-[10px] font-jua text-slate-500 pl-1">${profileStr}</span>` : ''}
+            <div class="p-3 md:p-3.5 rounded-2xl text-xs md:text-sm leading-relaxed whitespace-pre-wrap font-bold border-2 ${
+              msg.role==='user' 
+                ? 'bg-blue-500 text-white border-blue-600 rounded-tr-none card-shadow-sm' 
+                : 'bg-slate-50 text-slate-900 border-slate-200 rounded-tl-none card-shadow-sm'
+            }">${msg.content}</div>
+          </div>
+        `;
+        wrap.innerHTML = innerCode;
+        stream.appendChild(wrap);
+      });
+
+      // Auto scroll
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    async function handleSendMessage(userText) {
+      if (!userText || userText.trim() === '') return;
+
+      chatHistory.push({ role: 'user', content: userText });
+      renderChatTimeline();
+
+      // Show loader
+      const stream = document.getElementById('chat-stream');
+      const loader = document.createElement('div');
+      loader.id = 'chat-loader-bubble';
+      loader.className = "flex gap-3 max-w-[85%] mr-auto items-center select-none";
+      loader.innerHTML = `
+        <div class="w-11 h-11 rounded-full bg-slate-50 border-2 border-slate-900 shrink-0 flex items-center justify-center text-xl">🏝️</div>
+        <div class="p-3 bg-slate-50 rounded-2xl rounded-tl-none border-2 border-slate-200 text-slate-500 text-xs italic flex items-center gap-1.5 font-bold shadow-sm">
+          <span class="flex h-2 w-2 rounded-full bg-sky-400 animate-ping"></span>
+          <span>생각 주머니를 풀어 영토 지식을 헤엄쳐 찾는 중...</span>
+        </div>
+      `;
+      stream.appendChild(loader);
+      stream.scrollTop = stream.scrollHeight;
+
+      // API request using Native Javascript fetch
+      let matchedResponse = null;
+      try {
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            messages: chatHistory.map(m => ({ role: m.role, content: m.content })),
+            character: currentCharacter
+          })
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          if (data && data.reply) {
+            matchedResponse = data.reply;
+          }
+        }
+      } catch (err) {
+        console.warn("Failed to communicate with AI Server. Switching to robust local mind index: ", err);
+      }
+
+      // Offline rule fallback if API fails or backend offline
+      if (!matchedResponse) {
+        const charConfig = OFFLINE_CHAT_RESPONSES[currentCharacter];
+        for (let rule of charConfig.keywords) {
+          if (rule.keys.some(k => userText.toLowerCase().includes(k))) {
+            matchedResponse = rule.reply;
+            break;
+          }
+        }
+        if (!matchedResponse) {
+          matchedResponse = charConfig.fallback;
+        }
+      }
+
+      setTimeout(() => {
+        const dummy = document.getElementById('chat-loader-bubble');
+        if (dummy) dummy.remove();
+
+        chatHistory.push({ role: 'assistant', content: matchedResponse });
+        renderChatTimeline();
+      }, 500);
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById('chat-user-input');
+      const text = input.value.trim();
+      if (!text) return;
+      handleSendMessage(text);
+      input.value = '';
+    }
+
+
+    // -------------------------------------------------------------
+    // TAP 5 (PEACE BULLETIN WHITEBOARD WITH NATIVE DRAG & DROP POINTERS)
+    // -------------------------------------------------------------
+
+    function loadPeacePostcards() {
+      const saved = localStorage.getItem('dokdo_peace_slogans_v');
+      const chalkboard = document.getElementById('chalkboard-pane');
+      chalkboard.innerHTML = '';
+
+      if (saved) {
+        try {
+          slogansArray = JSON.parse(saved);
+        } catch(e) {
+          slogansArray = [];
+        }
+      } else {
+        slogansArray = [
+          {
+            id: 'v1',
+            nickname: '오징어대표 대장',
+            text: '푸른 독도 바다는 조경수역 생물 보금자리라꾸! 한 방울의 유류 오염도 없이 평화케 수호해요! 🦑',
+            color: 'bg-[#FFFDF0] border-amber-300 text-amber-950',
+            emoji: '🦑',
+            x: 10,
+            y: 18
+          },
+          {
+            id: 'v2',
+            nickname: '이사부 장군의 후손',
+            text: '우산국 이사부 장군의 나무사자 지혜혼을 마음속 계승하여, 독도를 가꾸고 수호해요! 🦁',
+            color: 'bg-[#EFF6FF] border-blue-300 text-blue-950',
+            emoji: '🦁',
+            x: 46,
+            y: 12
+          },
+          {
+            id: 'v3',
+            nickname: '아기바다사자 강치',
+            text: '사랑스러운 우리 바다사자 강치가 몽돌 해변 기암괴석 위에서 노래 부를 수 있게 바다를 사랑해요! 🌱',
+            color: 'bg-[#F0FDF4] border-emerald-300 text-emerald-950',
+            emoji: '🦦',
+            x: 22,
+            y: 48
+          }
+        ];
+        localStorage.setItem('dokdo_peace_slogans_v', JSON.stringify(slogansArray));
+      }
+
+      slogansArray.forEach(s => createMemoDOMElement(s));
+      renderPostOptionControls();
+    }
+
+    function renderPostOptionControls() {
+      // Stickers
+      const stickBox = document.getElementById('post-stickers-box');
+      stickBox.innerHTML = '';
+      POST_STICKERS.forEach(emoji => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-8 h-8 rounded-full flex items-center justify-center text-base hover:bg-white border transition cursor-pointer ${selectedSloganEmoji === emoji ? 'bg-yellow-100 border-slate-950 scale-105' : 'border-transparent'}`;
+        btn.innerText = emoji;
+        btn.onclick = () => {
+          selectedSloganEmoji = emoji;
+          renderPostOptionControls();
+        };
+        stickBox.appendChild(btn);
+      });
+
+      // Colors
+      const grid = document.getElementById('post-colors-grid');
+      grid.innerHTML = '';
+      POST_COLORS.forEach(col => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `py-1.5 px-2 border rounded-lg text-xs font-bold transition cursor-pointer ${col.class} ${selectedSloganColor === col.class ? 'border-slate-950 scale-[1.01]' : 'border-slate-205'}`;
+        btn.innerText = col.label;
+        btn.onclick = () => {
+          selectedSloganColor = col.class;
+          renderPostOptionControls();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function createMemoDOMElement(s) {
+      const pane = document.getElementById('chalkboard-pane');
+      const card = document.createElement('div');
+      
+      const rot = (s.nickname.charCodeAt(0) % 12) - 6;
+
+      card.id = `postcard-${s.id}`;
+      card.className = `absolute p-3 rounded-xl border-2 border-slate-950 w-[150px] md:w-[170px] select-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] ${s.color} hover:scale-105 transition-transform flex flex-col gap-1`;
+      card.style.left = `${s.x}%`;
+      card.style.top = `${s.y}%`;
+      card.style.transform = `rotate(${rot}deg)`;
+      card.style.touchAction = 'none';
+
+      card.innerHTML = `
+        <!-- 가상 고정 핀 -->
+        <div class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-rose-500 rounded-full border-2 border-slate-950 shadow"></div>
+        <div class="flex justify-between items-center text-[10px] font-black">
+          <span class="flex items-center gap-1">
+            <span>${s.emoji}</span>
+            <strong class="text-slate-900 truncate max-w-[70px]">${s.nickname}</strong>
+          </span>
+          <button onclick="deleteSloganPost('${s.id}')" class="text-red-600 hover:text-red-900 p-0.5 rounded cursor-pointer transition-all">🗑️</button>
+        </div>
+        <p class="font-bold text-xs leading-relaxed py-1 text-slate-900 break-keep">"${s.text}"</p>
+        <span class="text-[8px] font-mono font-black text-slate-500/80 text-right mt-1 block">📌 평화수호대</span>
+      `;
+
+      // Draggable Vanilla Pointer Events
+      let activeDrag = false;
+      let initialOffset = { x: 0, y: 0 };
+
+      card.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return; // ignore delete clicks
+
+        activeDrag = true;
+        card.classList.add('z-50');
+        card.style.cursor = 'grabbing';
+        
+        const rect = pane.getBoundingClientRect();
+        initialOffset.x = e.clientX - card.offsetLeft;
+        initialOffset.y = e.clientY - card.offsetTop;
+
+        card.setPointerCapture(e.pointerId);
+      });
+
+      card.addEventListener('pointermove', (e) => {
+        if (!activeDrag) return;
+        const rect = pane.getBoundingClientRect();
+
+        let leftVal = e.clientX - initialOffset.x;
+        let topVal = e.clientY - initialOffset.y;
+
+        // Convert back to percentage boundaries
+        let nextPercentX = (leftVal / rect.width) * 100;
+        let nextPercentY = (topVal / rect.height) * 100;
+
+        // Constraint boundaries
+        nextPercentX = Math.max(0, Math.min(76, nextPercentX));
+        nextPercentY = Math.max(0, Math.min(74, nextPercentY));
+
+        card.style.left = `${nextPercentX}%`;
+        card.style.top = `${nextPercentY}%`;
+
+        // Update matching array memory state
+        s.x = nextPercentX;
+        s.y = nextPercentY;
+      });
+
+      card.addEventListener('pointerup', (e) => {
+        if (!activeDrag) return;
+        activeDrag = false;
+        card.classList.remove('z-50');
+        card.style.cursor = 'grab';
+        card.releasePointerCapture(e.pointerId);
+
+        // Commit coords to persistent localStorage
+        localStorage.setItem('dokdo_peace_slogans_v', JSON.stringify(slogansArray));
+      });
+
+      pane.appendChild(card);
+    }
+
+    async function generateSloganMagic() {
+      const field = document.getElementById('post-body');
+      
+      const keywords = "독도, 평화, 사랑, 수호, 아름다움";
+      
+      // Animation indicator
+      field.placeholder = "🪄 세종대왕 AI 훈장이 문구를 빚어내는 중...";
+      field.value = "";
+
+      let aiSlogan = null;
+      try {
+        const response = await fetch('/api/generate-peace-slogan', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ keywords })
+        });
+        if (response.ok) {
+          const data = await response.json();
+          if (data && data.slogan) {
+            aiSlogan = data.slogan;
+          }
+        }
+      } catch (err) {
+        console.warn("Failed to reach Gemini slogan backend, using ready preset queue.", err);
+      }
+
+      if (aiSlogan) {
+        field.value = aiSlogan;
+      } else {
+        field.value = SLOGAN_MAGIC_PRESETS[sloganPresetIdx];
+        sloganPresetIdx = (sloganPresetIdx + 1) % SLOGAN_MAGIC_PRESETS.length;
+      }
+      field.placeholder = "독도를 사랑하는 나의 소중한 다짐을 적어줘요!";
+    }
+
+    function submitPeacePost() {
+      const author = document.getElementById('post-author').value.trim();
+      const body = document.getElementById('post-body').value.trim();
+
+      if (!author || !body) {
+        alert("익명 이름과 슬로건 엽서 문안을 씩씩하게 빠짐없이 채워 달라오! 📮");
+        return;
+      }
+
+      const newX = Math.floor(Math.random() * 50) + 12;
+      const newY = Math.floor(Math.random() * 45) + 12;
+
+      const newSlo = {
+        id: `custom-${Date.now()}`,
+        nickname: author,
+        text: body,
+        color: selectedSloganColor,
+        emoji: selectedSloganEmoji,
+        x: newX,
+        y: newY
+      };
+
+      slogansArray.push(newSlo);
+      localStorage.setItem('dokdo_peace_slogans_v', JSON.stringify(slogansArray));
+
+      createMemoDOMElement(newSlo);
+
+      // Clean inputs
+      document.getElementById('post-author').value = '';
+      document.getElementById('post-body').value = '';
+    }
+
+    function deleteSloganPost(id) {
+      slogansArray = slogansArray.filter(s => s.id !== id);
+      localStorage.setItem('dokdo_peace_slogans_v', JSON.stringify(slogansArray));
+
+      const card = document.getElementById(`postcard-${id}`);
+      if (card) card.remove();
+    }
+
+  </script>
+</body>
+</html>
