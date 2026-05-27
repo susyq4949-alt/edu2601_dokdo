@@ -1,0 +1,6 @@
+{
+  "name": "독도 바로알기 (Dokdo Guide)",
+  "description": "초등학생들이 독도의 지리, 역사, 풍부한 자원과 평화로운 미래를 인터랙티브 맵, 재미있는 역사 돋보기, 어드벤처 퀴즈, 그리고 AI 갈매기 챗봇과 함께 배울 수 있는 신나는 탐험 공간입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

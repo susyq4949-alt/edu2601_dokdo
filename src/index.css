@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nanum Gothic", ui-sans-serif, system-ui, sans-serif;
+  --font-jua: "Jua", sans-serif;
+}
+
+@layer utilities {
+  .font-jua {
+    font-family: var(--font-jua);
+  }
+  
+  .card-shadow {
+    box-shadow: 8px 8px 0px 0px rgba(15, 23, 42, 0.15);
+  }
+
+  .geometric-accent {
+    position: absolute;
+    z-index: 0;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+}
